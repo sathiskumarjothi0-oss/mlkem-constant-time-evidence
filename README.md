@@ -1,0 +1,135 @@
+# ML-KEM constant-time evidence: KyberSlash & Clangover, measured
+
+[![Watch the video](https://img.youtube.com/vi/UEA1OkY4TKk/maxresdefault.jpg)](https://youtu.be/UEA1OkY4TKk)
+
+▶️ **Video:** [Is ML-KEM Really Constant-Time? KyberSlash & Clangover Tested With Real Experiments](https://youtu.be/UEA1OkY4TKk)
+
+This repository has reproducible experiments on two real timing vulnerabilities in the Kyber / ML-KEM reference implementation ([pq-crystals/kyber](https://github.com/pq-crystals/kyber)):
+
+- **KyberSlash**: a secret-dependent division by `q = 3329` in `poly_tomsg` / `poly_compress`
+- **Clangover** (CVE-2024-37880): branch-free C in `poly_frommsg` that Clang 15–18 compiles into a secret-dependent branch
+
+It also tries to answer a practical question: **what is the minimum reproducible evidence needed to support a constant-time claim?**
+
+---
+
+## Key results
+
+All results below were measured on a 2-vCPU cloud VM (Intel Xeon, family 6 model 173) running gcc 13.3.0, clang 18.1.3 and Valgrind 3.22.0. See [`results/environment.txt`](results/environment.txt).
+
+| Build | Static finding | Valgrind taint check | Timing test (3 × 200,000 decaps) |
+|---|---|---|---|
+| KyberSlash: pre-fix `4ecce06`, `gcc -Os` | **IDIV present** | 0 errors (blind spot) | t = 0.49, −0.44, 0.50 → no leak *on this CPU* |
+| Clangover: pre-fix `11d00ff`, `clang -Os` | **secret branch** | **256 errors** in `poly_frommsg` | **t = −32.9, −234.7, −148.9** → leak |
+| Fixed: `3edd5af` | no IDIV (20/20 builds) | 0 errors (10/10 builds) | \|t\| ≤ 3.1 (6 runs) |
+
+### 1. Does the compiler emit DIV? ([`results/div_matrix.txt`](results/div_matrix.txt))
+In the pre-fix code, `gcc -Os` and `clang -O0` emit a hardware `idiv` in both `poly_tomsg` and `poly_compress`. At every other optimisation level the compiler happens to replace the division with a multiplication. The fixed code has **0 divisions in all 20 builds**.
+
+```
+pre-fix gcc -Os (poly_tomsg)              fixed gcc -Os (poly_tomsg)
+  mov   $0xd01,%r9d      ; 3329             lea   0x681(%rax,%rax,1),%eax
+  lea   0x680(%rax,%rax,1),%eax             imul  $0x13afb,%eax,%eax   ; × 80635
+  cltd                                      shr   $0x1c,%eax           ; >> 28
+  idiv  %r9d             ; secret ÷ q       and   $0x1,%eax
+```
+The multiply-and-shift replacement was checked exhaustively: for all 3,329 inputs the function receives (−1664 … 1664), it gives the same bit as the division.
+
+### 2. Does DIV leak on this CPU? ([`results/div_latency.csv`](results/div_latency.csv))
+![IDIV latency](figures/div_latency.png)
+No. IDIV latency is flat on this Xeon, at 9.1–9.3 TSC ticks per chain iteration for all 417 tested dividends. 64-bit division is also flat across operand sizes.
+
+### 3. Timing test of the KyberSlash binary
+![KyberSlash histogram](figures/hist_kyberslash.png)
+No leakage was detected on this CPU. The [KyberSlash paper](https://eprint.iacr.org/2024/1049) recovered keys from the same code on a Raspberry Pi 2 (Cortex-A7) and on an Arm Cortex-M4. **A passing timing test is evidence about one CPU, not proof.** The IDIV in the disassembly is the evidence that holds on any CPU.
+
+### 4. Valgrind taint check ([`results/valgrind_matrix.txt`](results/valgrind_matrix.txt))
+The pre-fix code built with Clang 18 at `-O1`, `-Os` and `-O2 -fno-vectorize` produces **exactly 256 reports**, one per message bit:
+```
+Conditional jump or move depends on uninitialised value(s)
+   at pqcrystals_kyber768_ref_poly_frommsg (poly.c:179)
+   by pqcrystals_kyber768_ref_indcpa_enc (indcpa.c:269)
+   by pqcrystals_kyber768_ref_dec (kem.c:158)
+```
+Every GCC build and every build of the fixed code reports 0 errors.
+
+### 5. Timing test: Clangover vs fixed code
+![Clangover histogram](figures/hist_clangover.png)
+![t-values](figures/tvalues.png)
+
+### 6. Tools have blind spots
+Standard Valgrind memcheck reports **0 errors on the KyberSlash binary** even though it contains `idiv`, because memcheck tracks branches and addresses but not division operands. The KyberSlash authors patched Valgrind to catch exactly this. Every tool checks one leakage model, so a claim needs to say which one.
+
+---
+
+## Minimum reproducible evidence for a constant-time claim
+
+1. **Pin the artifact:** source commit, compiler and version, exact flags, target ISA, and a hash of the tested binary
+2. **Static check of that exact binary:** no secret-dependent branches, no secret-dependent memory addresses, and no variable-latency instructions (such as DIV) on secrets
+3. **Dynamic check:** a dudect-style fixed-vs-random test on a named CPU, with the core pinned, sample counts stated and every t-value reported
+4. **State the leakage model** and what is out of scope (for example frequency effects like Hertzbleed, power, EM)
+5. **Publish the harness and raw data** so anyone can rerun them
+
+---
+
+## Reproduce it
+
+Requirements: x86-64 Linux, `gcc`, `clang`, `binutils` (objdump), `valgrind` with headers, `taskset`, and Python 3 with numpy and matplotlib for the figures.
+
+```bash
+git clone https://github.com/sathiskumarjothi0-oss/mlkem-constant-time-evidence.git
+cd mlkem-constant-time-evidence
+./scripts/run_all.sh                 # full run; writes to results-local/
+N=20000 ./scripts/run_all.sh         # quicker smoke test
+CPU=2 ./scripts/run_all.sh           # pin timing tests to a different core
+python3 scripts/plot_figures.py      # regenerate figures from results/
+```
+
+`scripts/setup.sh` fetches pq-crystals/kyber at three commits:
+
+| Worktree | Commit | State |
+|---|---|---|
+| `third_party/kyber-vuln` | `4ecce06` | before the KyberSlash fixes (has `/KYBER_Q`) |
+| `third_party/kyber-preclangover` | `11d00ff` | KyberSlash fixed, before the Clangover fix |
+| `third_party/kyber-fixed` | `3edd5af` | current `main` at time of testing |
+
+**Results from other hardware are very welcome**, especially small Arm cores where DIV is variable-time. Please open an issue with your `results-local/` folder.
+
+## Repository layout
+
+```
+scripts/
+  setup.sh           fetch the Kyber reference code at the three commits
+  run_all.sh         run all experiments
+  div_matrix.sh      Exp 1: count DIV/IDIV across gcc/clang × O0..Os
+  div_latency.c      Exp 2: IDIV latency vs dividend on this CPU
+  ct_harness.c       Exp 4: Valgrind taint harness (crypto_kem_dec)
+  dudect_dec.c       Exp 3/5: fixed-vs-random timing test (crypto_kem_dec)
+  build_ct.sh, build_dudect.sh
+  plot_figures.py
+results/             logs, disassembly, CSVs from the published run
+results/samples/     raw per-decapsulation cycle counts (gzip CSV)
+figures/             charts used in the video
+video/captions.srt   video transcript with timings
+```
+
+## Method notes
+
+- **Valgrind taint:** only the secret parts of `sk` are marked undefined: `s` (first `KYBER_INDCPA_SECRETKEYBYTES` bytes) and `z` (last 32 bytes). The public key inside `sk`, which contains the seed ρ, stays defined. This avoids false positives from `gen_matrix`, which only uses public data.
+- **Timing test:** class A is one fixed valid ciphertext and class B is random valid ciphertexts from a pool of 4,096, with the class picked by coin flip for each call. Both classes are copied into the same buffer before timing to avoid a cache confound. Timing uses `rdtscp` + `lfence` on a pinned core. Samples are cropped at the 90th percentile, then compared with Welch's t-test, and |t| > 4.5 counts as leakage.
+- **Noise:** one early calibration run of the fixed `clang -Os` build gave t = −4.32, close to the threshold. Cloud VMs are noisy, so repeat runs and publish the raw data.
+- **Scope:** this covers timing on one cloud x86 VM only. Frequency-scaling effects (Hertzbleed), power and EM leakage are out of scope.
+
+### Correction to the video
+The Valgrind table in the video lists a `gcc -O2 -fno-vectorize` row. GCC does not accept `-fno-vectorize`, so that build failed and the row actually showed the previous binary. The correct GCC flag is `-fno-tree-vectorize`. Re-running with it gives **0 errors** for both the pre-fix and fixed code, so the conclusion does not change. `run_all.sh` now uses the right flag for each compiler and stops on build failures.
+
+## References
+
+- D. J. Bernstein, K. Bhargavan, S. Bhasin, A. Chattopadhyay, T. K. Chia, M. J. Kannwischer, F. Kiefer, T. B. Paiva, P. Ravi, G. Tamvada, *KyberSlash: Exploiting secret-dependent division timings in Kyber implementations*, TCHES 2025(2). [eprint 2024/1049](https://eprint.iacr.org/2024/1049) · [kyberslash.cr.yp.to](https://kyberslash.cr.yp.to)
+- A. Purnal, *Clangover*: [github.com/antoonpurnal/clangover](https://github.com/antoonpurnal/clangover) · [CVE-2024-37880](https://nvd.nist.gov/vuln/detail/cve-2024-37880)
+- O. Reparaz, J. Balasch, I. Verbauwhede, *Dude, is my code constant time?* (dudect), DATE 2017
+- Kyber reference implementation: [github.com/pq-crystals/kyber](https://github.com/pq-crystals/kyber)
+
+---
+
+Author: Sathiskumar · 🎥 [YouTube explainer](https://youtu.be/UEA1OkY4TKk)

@@ -1,0 +1,588 @@
+1
+00:00:00,350 --> 00:00:04,011
+Is your ML-KEM implementation really constant-time?
+
+2
+00:00:04,011 --> 00:00:10,974
+In this video, we go from the basics of Kyber, to two real timing bugs, KyberSlash and Clangover.
+
+3
+00:00:10,974 --> 00:00:18,440
+Then we test them ourselves, with compilers, disassembly, Valgrind, and statistical timing measurements.
+
+4
+00:00:18,899 --> 00:00:22,658
+It also answers a question I was asked about my last post:
+
+5
+00:00:22,658 --> 00:00:27,971
+what is the minimum reproducible evidence needed to support a constant-time claim?
+
+6
+00:00:27,971 --> 00:00:34,579
+Everything you will see was measured, and the scripts and raw data are published, so you can rerun it.
+
+7
+00:00:35,383 --> 00:00:42,530
+Kyber, standardized by NIST as M L KEM in FIPS two oh three, is a key encapsulation mechanism.
+
+8
+00:00:42,530 --> 00:00:46,408
+Key generation makes a public key and a secret key.
+
+9
+00:00:46,408 --> 00:00:52,338
+Encapsulation uses the public key to produce a ciphertext and a shared secret.
+
+10
+00:00:52,338 --> 00:00:59,106
+Decapsulation uses the secret key to recover the same shared secret from that ciphertext.
+
+11
+00:00:59,566 --> 00:01:09,348
+Under the hood, everything is polynomials with 256 coefficients, each reduced modulo the prime q, equal to 3329.
+
+12
+00:01:09,348 --> 00:01:14,413
+Security rests on the module learning with errors problem:
+
+13
+00:01:14,413 --> 00:01:18,169
+the secret is hidden by small random noise.
+
+14
+00:01:18,633 --> 00:01:21,313
+The important point for side channels:
+
+15
+00:01:21,313 --> 00:01:28,435
+decapsulation runs with the secret key every single time, on a ciphertext chosen by whoever sends it.
+
+16
+00:01:28,435 --> 00:01:34,782
+If its running time depends on secret data, an attacker can measure that, again and again.
+
+17
+00:01:35,583 --> 00:01:41,833
+Inside decapsulation, the secret key is used to compute a noisy polynomial.
+
+18
+00:01:41,833 --> 00:01:47,167
+Each of its 256 coefficients is then rounded to one message bit.
+
+19
+00:01:47,167 --> 00:01:50,584
+Values near zero, or near q, become zero.
+
+20
+00:01:50,584 --> 00:01:53,417
+Values near q over two become one.
+
+21
+00:01:53,899 --> 00:01:59,636
+In the reference code, this rounding lives in a function called poly to message.
+
+22
+00:01:59,636 --> 00:02:06,089
+The original line computes two t, plus q over two, divided by q, and keeps the lowest bit.
+
+23
+00:02:06,089 --> 00:02:08,527
+Mathematically, perfectly correct.
+
+24
+00:02:08,527 --> 00:02:11,180
+But t is derived from the secret key.
+
+25
+00:02:11,633 --> 00:02:21,828
+If decoding takes a different amount of time depending on those values, the attacker learns something about the decrypted message, for a ciphertext they crafted.
+
+26
+00:02:21,828 --> 00:02:29,553
+Researchers turn this into a plaintext checking oracle, and from enough oracle answers, they recover the whole secret key.
+
+27
+00:02:30,383 --> 00:02:33,209
+Constant-time code follows three rules.
+
+28
+00:02:33,209 --> 00:02:33,499
+One:
+
+29
+00:02:33,499 --> 00:02:36,036
+no branches that depend on secrets.
+
+30
+00:02:36,036 --> 00:02:36,326
+Two:
+
+31
+00:02:36,326 --> 00:02:41,326
+no memory addresses that depend on secrets, because caches leak them.
+
+32
+00:02:41,326 --> 00:02:41,761
+Three:
+
+33
+00:02:41,761 --> 00:02:48,138
+no instructions whose latency depends on their operands, when those operands are secret.
+
+34
+00:02:48,138 --> 00:02:50,457
+Division is the classic example.
+
+35
+00:02:50,933 --> 00:02:54,155
+And here is the key idea for this whole video.
+
+36
+00:02:54,155 --> 00:03:00,038
+Constant-time is a property of the compiled binary, running on a specific processor.
+
+37
+00:03:00,038 --> 00:03:01,789
+Not of the C source code.
+
+38
+00:03:01,789 --> 00:03:05,781
+The compiler decides which instructions you actually get.
+
+39
+00:03:06,583 --> 00:03:07,631
+Experiment one.
+
+40
+00:03:07,631 --> 00:03:13,361
+I took the Kyber reference code from just before the fix, and the current version.
+
+41
+00:03:13,361 --> 00:03:24,681
+I compiled poly dot c with GCC thirteen and Clang eighteen, at five optimization levels each, and counted the division instructions in the two affected functions:
+
+42
+00:03:24,681 --> 00:03:27,127
+poly to message, and poly compress.
+
+43
+00:03:27,600 --> 00:03:36,600
+Most of the time, the compiler replaces division by the constant q with a multiplication, so the binary is safe by accident.
+
+44
+00:03:36,600 --> 00:03:43,932
+But GCC with dash oh ess, which optimizes for size, emits a real hardware division in both functions.
+
+45
+00:03:43,932 --> 00:03:46,618
+So does Clang with optimizations off.
+
+46
+00:03:46,618 --> 00:03:47,634
+After the fix:
+
+47
+00:03:47,634 --> 00:03:50,319
+zero divisions, in all twenty builds.
+
+48
+00:03:51,150 --> 00:03:54,990
+Here is the actual GCC dash oh ess output.
+
+49
+00:03:54,990 --> 00:03:58,374
+On the left, the code before the fix.
+
+50
+00:03:58,374 --> 00:04:08,159
+Register r9 holds hex D01, which is 3329, and the I-div instruction divides the secret derived value by it.
+
+51
+00:04:08,159 --> 00:04:10,811
+On the right, the fixed code.
+
+52
+00:04:10,811 --> 00:04:12,549
+No division at all.
+
+53
+00:04:12,549 --> 00:04:17,304
+It multiplies by 80635, and shifts right by 28 bits.
+
+54
+00:04:17,766 --> 00:04:19,383
+Why does that work?
+
+55
+00:04:19,383 --> 00:04:25,168
+80635 divided by two to the power 28 is very close to one over 3329.
+
+56
+00:04:25,168 --> 00:04:36,654
+I checked all 3,329 values this function can receive, and every single bit matches the division, using only constant-time instructions.
+
+57
+00:04:36,654 --> 00:04:42,269
+The upstream fix also removed the same pattern from poly compress.
+
+58
+00:04:42,269 --> 00:04:46,353
+That second location is known as KyberSlash two.
+
+59
+00:04:47,183 --> 00:04:53,515
+On many processors, division takes a variable number of cycles depending on its inputs.
+
+60
+00:04:53,515 --> 00:04:56,718
+The KyberSlash paper describes two variants:
+
+61
+00:04:56,718 --> 00:05:05,525
+KyberSlash one, the division in poly to message during decapsulation, and KyberSlash two, the divisions in poly compress.
+
+62
+00:05:05,525 --> 00:05:12,804
+They demonstrated the attacks on a Raspberry Pi two, with an Arm Cortex A7, and on an Arm Cortex M4.
+
+63
+00:05:13,266 --> 00:05:22,048
+Secret keys were reliably recovered within minutes for KyberSlash two, and within a few hours for KyberSlash one.
+
+64
+00:05:22,048 --> 00:05:28,498
+The paper, by Bernstein and nine co-authors, won the best paper award at CHES 2025.
+
+65
+00:05:29,316 --> 00:05:30,607
+Experiment two.
+
+66
+00:05:30,607 --> 00:05:34,478
+Does division leak on the machine I am using?
+
+67
+00:05:34,478 --> 00:05:38,780
+This is a cloud Intel Xeon, family six, model 173.
+
+68
+00:05:38,780 --> 00:05:52,975
+I timed long chains of dependent 32-bit division instructions, for every dividend that Kyber can produce, 417 values in total, keeping the best of 200 runs for each.
+
+69
+00:05:53,433 --> 00:05:54,894
+The result is flat.
+
+70
+00:05:54,894 --> 00:06:00,277
+Between 9.1 and 9.3 timestamp ticks per iteration, for every dividend.
+
+71
+00:06:00,277 --> 00:06:04,967
+And 64-bit divisions are flat too, whatever the operand size.
+
+72
+00:06:04,967 --> 00:06:08,504
+This processor has a constant-latency divider.
+
+73
+00:06:08,504 --> 00:06:12,042
+So the KyberSlash binary should not leak here.
+
+74
+00:06:12,042 --> 00:06:14,041
+Let's check that directly.
+
+75
+00:06:14,849 --> 00:06:20,488
+Experiment three uses the dude-ect method, a standard statistical leakage test.
+
+76
+00:06:20,488 --> 00:06:22,915
+I run decapsulation 200,000 times.
+
+77
+00:06:22,915 --> 00:06:30,481
+For each run, a coin flip decides whether the input is one fixed ciphertext, or a random valid ciphertext.
+
+78
+00:06:30,481 --> 00:06:35,548
+Both are copied into the same buffer, so the caches treat them equally.
+
+79
+00:06:35,548 --> 00:06:39,688
+Then Welch's t test compares the two timing distributions.
+
+80
+00:06:39,688 --> 00:06:43,756
+If the absolute t value is above 4.5, we declare leakage.
+
+81
+00:06:44,233 --> 00:06:57,862
+For the KyberSlash binary, built with GCC dash oh ess, and containing the hardware division, the t values across three runs were 0.49, minus 0.44, and 0.5.
+
+82
+00:06:57,862 --> 00:06:59,620
+No leakage detected.
+
+83
+00:06:59,620 --> 00:07:03,753
+The two distributions sit on top of each other.
+
+84
+00:07:04,233 --> 00:07:08,963
+And this is exactly why a timing test alone is not enough evidence.
+
+85
+00:07:08,963 --> 00:07:13,129
+The same kind of binary leaked badly on a Raspberry Pi two.
+
+86
+00:07:13,129 --> 00:07:17,860
+A passing dynamic test tells you about one processor, in one setup.
+
+87
+00:07:17,860 --> 00:07:22,519
+The static evidence, the division in the disassembly, is portable.
+
+88
+00:07:22,519 --> 00:07:27,038
+It says the binary is unsafe wherever division is variable time.
+
+89
+00:07:27,849 --> 00:07:32,355
+Now a second bug, where the source code was written correctly.
+
+90
+00:07:32,355 --> 00:07:37,877
+In poly from message, each message bit is turned into a mask with no branch:
+
+91
+00:07:37,877 --> 00:07:39,548
+all zeros, or all ones.
+
+92
+00:07:39,548 --> 00:07:42,673
+Then it is ANDed with q plus one, over two.
+
+93
+00:07:42,673 --> 00:07:44,489
+Textbook constant-time C.
+
+94
+00:07:44,966 --> 00:08:00,532
+In June 2024, Antoon Purnal of PQShield found that Clang versions fifteen to eighteen recognize this pattern as a simple bit test, and compile it into a conditional branch on the secret bit.
+
+95
+00:08:00,532 --> 00:08:03,399
+It is tracked as C V E 2024, 37880.
+
+96
+00:08:03,399 --> 00:08:10,609
+During decapsulation, that message is the decrypted secret message, so the branch leaks.
+
+97
+00:08:11,416 --> 00:08:18,720
+Experiment four checks for secret dependent branches with Valgrind, the approach behind tools like TIME-COP.
+
+98
+00:08:18,720 --> 00:08:27,580
+I mark the secret parts of the key as uninitialized memory, and Valgrind reports any branch or memory address that depends on them.
+
+99
+00:08:27,580 --> 00:08:31,638
+I left the public seed stored inside the secret key defined.
+
+100
+00:08:31,638 --> 00:08:37,251
+Otherwise you get false alarms from matrix generation, which only uses public data.
+
+101
+00:08:37,733 --> 00:08:50,924
+The pre-fix code compiled with Clang eighteen at dash oh one, dash oh ess, and dash oh two with vectorization off, gives exactly 256 errors, all in poly from message.
+
+102
+00:08:50,924 --> 00:08:55,930
+Every GCC build, and every build of the fixed code, gives zero.
+
+103
+00:08:56,399 --> 00:08:58,458
+Here is the actual report:
+
+104
+00:08:58,458 --> 00:09:08,513
+a conditional jump depending on uninitialised values, in poly from message, called from the re-encryption inside decapsulation.
+
+105
+00:09:08,513 --> 00:09:11,126
+256 reports, one per message bit.
+
+106
+00:09:11,126 --> 00:09:15,322
+This reproduces Clangover exactly as it was reported.
+
+107
+00:09:16,149 --> 00:09:17,507
+Experiment five.
+
+108
+00:09:17,507 --> 00:09:21,917
+Does that branch show up in real timing on this CPU?
+
+109
+00:09:21,917 --> 00:09:23,020
+Yes, clearly.
+
+110
+00:09:23,020 --> 00:09:33,114
+The Clangover binary gives t values of minus 33, minus 235, and minus 149, across three runs of 200,000 decapsulations.
+
+111
+00:09:33,114 --> 00:09:44,395
+Random ciphertexts take about 1,650 to 1,900 cycles longer on average, because the branch predictor cannot learn random message bits.
+
+112
+00:09:44,866 --> 00:09:47,513
+Here are all twelve runs together.
+
+113
+00:09:47,513 --> 00:09:51,249
+Clangover is far above the threshold every time.
+
+114
+00:09:51,249 --> 00:09:59,267
+The fixed code with the same compiler and flags stays below it, with t between minus 1.2 and minus 3.1.
+
+115
+00:09:59,267 --> 00:10:05,261
+The KyberSlash binary and the fixed GCC build are also below it, on this CPU.
+
+116
+00:10:05,733 --> 00:10:06,867
+An honest note:
+
+117
+00:10:06,867 --> 00:10:13,068
+in one earlier calibration run, the fixed build gave minus 4.3, close to the line.
+
+118
+00:10:13,068 --> 00:10:14,958
+Cloud machines are noisy.
+
+119
+00:10:14,958 --> 00:10:21,007
+That is why you repeat runs, and publish all the raw data, not one lucky number.
+
+120
+00:10:21,816 --> 00:10:23,592
+One more measured lesson.
+
+121
+00:10:23,592 --> 00:10:29,418
+I ran the same Valgrind check on the KyberSlash binary, the one with the division.
+
+122
+00:10:29,418 --> 00:10:30,270
+Zero errors.
+
+123
+00:10:30,270 --> 00:10:36,451
+Standard memcheck tracks branches and memory addresses, not the operands of a division.
+
+124
+00:10:36,933 --> 00:10:47,285
+The KyberSlash authors had to patch Valgrind to flag variable-time instructions on secret data, and ran it over more than a thousand implementations.
+
+125
+00:10:47,285 --> 00:10:52,357
+So every tool checks one leakage model, and any claim must say which one.
+
+126
+00:10:53,183 --> 00:10:58,090
+So, what is the minimum reproducible evidence for a constant-time claim?
+
+127
+00:10:58,090 --> 00:10:58,499
+First:
+
+128
+00:10:58,499 --> 00:10:59,658
+pin the artifact.
+
+129
+00:10:59,658 --> 00:11:08,927
+The source commit, the compiler and its version, the exact flags, the target architecture, and a hash of the binary you actually tested.
+
+130
+00:11:09,399 --> 00:11:09,895
+Second:
+
+131
+00:11:09,895 --> 00:11:12,441
+a static check of that exact binary.
+
+132
+00:11:12,441 --> 00:11:20,365
+No secret dependent branches, no secret dependent addresses, and no variable latency instructions like division.
+
+133
+00:11:20,833 --> 00:11:21,255
+Third:
+
+134
+00:11:21,255 --> 00:11:22,380
+a dynamic check.
+
+135
+00:11:22,380 --> 00:11:29,835
+A dude-ect style test, on a named CPU, with the core pinned, the sample counts, and every t value you got.
+
+136
+00:11:30,299 --> 00:11:30,768
+Fourth:
+
+137
+00:11:30,768 --> 00:11:34,111
+state the leakage model, and what is out of scope.
+
+138
+00:11:34,111 --> 00:11:39,729
+For example frequency effects like Hertzbleed, or power and electromagnetic leakage.
+
+139
+00:11:40,199 --> 00:11:40,849
+And fifth:
+
+140
+00:11:40,849 --> 00:11:46,237
+publish the harness and the raw data, so anyone can rerun it on their own hardware.
+
+141
+00:11:47,049 --> 00:11:47,999
+To summarize.
+
+142
+00:11:47,999 --> 00:11:53,186
+KyberSlash was found in the binary, not on the CPU we happened to test.
+
+143
+00:11:53,186 --> 00:11:56,985
+Clangover was caught both by Valgrind and by timing.
+
+144
+00:11:56,985 --> 00:12:00,127
+And the fixed code passed both checks here.
+
+145
+00:12:00,599 --> 00:12:05,651
+All the scripts, logs, and raw timing samples are linked in the description.
+
+146
+00:12:05,651 --> 00:12:11,366
+Run them on your own hardware, especially on small Arm cores, and share what you find.
+
+147
+00:12:11,366 --> 00:12:12,695
+Thanks for watching.
+

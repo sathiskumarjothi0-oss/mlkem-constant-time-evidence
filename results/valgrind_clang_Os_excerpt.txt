@@ -1,0 +1,8 @@
+==2077== 
+==2077== Conditional jump or move depends on uninitialised value(s)
+==2077==    at 0x10A090: pqcrystals_kyber768_ref_poly_frommsg (../src/kyber-preclangover/ref/poly.c:179)
+==2077==    by 0x109949: pqcrystals_kyber768_ref_indcpa_enc (../src/kyber-preclangover/ref/indcpa.c:269)
+==2077==    by 0x109554: pqcrystals_kyber768_ref_dec (../src/kyber-preclangover/ref/kem.c:158)
+==2077==    by 0x10926B: main (ct_harness.c:16)
+==2077== 
+shared secrets match: yes

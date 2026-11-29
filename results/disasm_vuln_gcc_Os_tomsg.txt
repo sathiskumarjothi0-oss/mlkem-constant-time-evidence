@@ -1,0 +1,28 @@
+00000000000001cd <pqcrystals_kyber768_ref_poly_tomsg>:
+ 1cd:	endbr64
+ 1d1:	mov    %rsi,%r8
+ 1d4:	mov    $0xd01,%r9d
+ 1da:	xor    %esi,%esi
+ 1dc:	movb   $0x0,(%rdi,%rsi,1)
+ 1e0:	lea    0x0(,%rsi,8),%r10d
+ 1e8:	xor    %ecx,%ecx
+ 1ea:	lea    (%rcx,%r10,1),%eax
+ 1ee:	mov    (%r8,%rax,2),%dx
+ 1f3:	mov    %edx,%eax
+ 1f5:	sar    $0xf,%ax
+ 1f9:	and    $0xd01,%ax
+ 1fd:	add    %edx,%eax
+ 1ff:	movzwl %ax,%eax
+ 202:	lea    0x680(%rax,%rax,1),%eax
+ 209:	cltd
+ 20a:	idiv   %r9d
+ 20d:	and    $0x1,%eax
+ 210:	shl    %cl,%eax
+ 212:	inc    %ecx
+ 214:	or     %al,(%rdi,%rsi,1)
+ 217:	cmp    $0x8,%ecx
+ 21a:	jne    1ea <pqcrystals_kyber768_ref_poly_tomsg+0x1d>
+ 21c:	inc    %rsi
+ 21f:	cmp    $0x20,%rsi
+ 223:	jne    1dc <pqcrystals_kyber768_ref_poly_tomsg+0xf>
+ 225:	ret

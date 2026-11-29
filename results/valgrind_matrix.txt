@@ -1,0 +1,21 @@
+tree          cc     flags                errors   functions
+preclangover  gcc    -O1                  0        
+preclangover  gcc    -O2                  0        
+preclangover  gcc    -O3                  0        
+preclangover  gcc    -Os                  0        
+preclangover  gcc    -O2 -fno-tree-vectorize 0        
+preclangover  clang  -O1                  256      ref_indcpa_enc ref_poly_frommsg 
+preclangover  clang  -O2                  0        
+preclangover  clang  -O3                  0        
+preclangover  clang  -Os                  256      ref_indcpa_enc ref_poly_frommsg 
+preclangover  clang  -O2 -fno-vectorize   256      ref_indcpa_enc ref_poly_frommsg 
+fixed         gcc    -O1                  0        
+fixed         gcc    -O2                  0        
+fixed         gcc    -O3                  0        
+fixed         gcc    -Os                  0        
+fixed         gcc    -O2 -fno-tree-vectorize 0        
+fixed         clang  -O1                  0        
+fixed         clang  -O2                  0        
+fixed         clang  -O3                  0        
+fixed         clang  -Os                  0        
+fixed         clang  -O2 -fno-vectorize   0        
