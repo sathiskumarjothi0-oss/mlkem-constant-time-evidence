@@ -34,3 +34,10 @@ slhdsa/slhdsa-c,cortex-m4,-O3,xmss_sign,udiv,1
 slhdsa/slhdsa-c,cortex-m4,-Os,gen_len2,udiv,1
 slhdsa/slhdsa-c,cortex-m4,-Os,get_len,udiv,1
 slhdsa/slhdsa-c,cortex-m4,-Os,wots_csum,udiv,1
+hqc/pqclean-clean,cortex-m4,-O0,PQCLEAN_HQC128_CLEAN_seedexpander,udiv,1
+hqc/pqclean-clean,cortex-m4,-Os,PQCLEAN_HQC128_CLEAN_reed_solomon_decode,udiv,1
+hqc/pqclean-clean,cortex-m4,-Os,shake128,udiv,1
+hqc/pqclean-clean,cortex-m4,-Os,shake256,udiv,1
+falcon/pqclean-clean,cortex-m4,-Os,shake128,udiv,1
+falcon/pqclean-clean,cortex-m4,-Os,shake256,udiv,1
+falcon/pqclean-clean,cortex-m4,-Os,solve_NTRU_intermediate,sdiv,1

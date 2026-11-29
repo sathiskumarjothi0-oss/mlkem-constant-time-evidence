@@ -1,0 +1,164 @@
+[
+ {
+  "target": "mlkem/pqcrystals-ref",
+  "tree": "kyber-preclangover (11d00ff)",
+  "build": "clang -Os",
+  "functions": [
+   "poly_frommsg"
+  ],
+  "covers": [
+   "poly_frommsg"
+  ],
+  "method": "full trace, decaps, 2 keys",
+  "verdict": "CONFIRMED",
+  "detail": "control flow diverges at event 2354 in poly_frommsg (positive control: Clangover)"
+ },
+ {
+  "target": "mlkem/pqcrystals-ref",
+  "tree": "kyber-fixed (3edd5af)",
+  "build": "clang -Os",
+  "functions": [
+   "poly_frommsg"
+  ],
+  "covers": [
+   "poly_frommsg"
+  ],
+  "method": "full trace, decaps, 2 keys",
+  "verdict": "REFUTED",
+  "detail": "6556 identical events (negative control)"
+ },
+ {
+  "target": "hqc/pqclean-clean",
+  "build": "gcc -O2",
+  "functions": [
+   "karatsuba",
+   "vect_mul",
+   "vect_set_random_fixed_weight"
+  ],
+  "covers": [
+   "base_mul",
+   "single_bit_mask",
+   "karatsuba",
+   "vect_mul",
+   "PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight"
+  ],
+  "method": "full trace, decaps, 2 keys (seed 1)",
+  "verdict": "REFUTED",
+  "detail": "218,585,913 identical events: instruction and address sequences equal"
+ },
+ {
+  "target": "hqc/pqclean-clean",
+  "build": "clang -O3",
+  "functions": [
+   "karatsuba",
+   "vect_mul",
+   "vect_set_random_fixed_weight"
+  ],
+  "covers": [
+   "PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight"
+  ],
+  "method": "full trace, decaps, 2 keys (seed 2)",
+  "verdict": "CONFIRMED",
+  "detail": "control flow diverges at event 69,620,116 in vect_set_random_fixed_weight: clang emits cmp/je on index_tab[j] == i (vector.c:106-108); matches CVE-2025-52473 (HQC reference code with Clang above -O0)"
+ },
+ {
+  "target": "falcon/pqclean-clean",
+  "build": "clang -O2",
+  "functions": [
+   "sign_dyn"
+  ],
+  "covers": [
+   "do_sign_dyn",
+   "fpr_rint",
+   "fpr_ursh"
+  ],
+  "method": "per-site address sets, successor sets, and ordered branch-outcome and address sequences; sign, 2 keys, same signing randomness",
+  "verdict": "REFUTED",
+  "detail": "6/6 reported sites: same execution count (256), same address and successor sets, identical ordered outcome and address sequences",
+  "locations": [
+   "sign.c:944",
+   "fpr.h:127",
+   "fpr.h:128",
+   "fpr.h:305",
+   "sign.c:946"
+  ]
+ },
+ {
+  "target": "falcon/pqclean-clean",
+  "build": "gcc -O2",
+  "method": "per-site address sets, successor sets, and ordered branch-outcome and address sequences; sign, 2 keys, same signing randomness",
+  "functions": [
+   "sampler"
+  ],
+  "covers": [
+   "fpr_floor",
+   "sampler"
+  ],
+  "verdict": "CONFIRMED",
+  "detail": "gcc -O2 turns the branchless clamp in fpr_floor (fpr.h:352, inlined into sampler at sign.c:1093) into \"sub $0x3fe; js\": a branch on whether the exponent of the sampler centre mu is below 1022 (|mu| < 0.5). Same execution count (1024) under both keys, but the ordered outcome sequence differs. Same class as the optimizer-introduced fpr_floor branch hardened in wolfSSL PR #11639 (Oct 2026); not new",
+  "locations": [
+   "fpr.h:352"
+  ]
+ },
+ {
+  "target": "falcon/pqclean-clean",
+  "build": "gcc -O2",
+  "method": "per-site address sets, successor sets, and ordered branch-outcome and address sequences; sign, 2 keys, same signing randomness",
+  "functions": [
+   "BerExp",
+   "sampler"
+  ],
+  "covers": [
+   "BerExp",
+   "sampler"
+  ],
+  "verdict": "ACCEPTED_BY_DESIGN",
+  "detail": "execution counts differ only at the rejection loops (sign.c:1069 1791 vs 1807, sign.c:1155 1783 vs 1803); the number of rejections is public by design in Falcon",
+  "locations": [
+   "sign.c:1069",
+   "sign.c:1155"
+  ]
+ },
+ {
+  "target": "falcon/pqclean-clean",
+  "build": "gcc -O2",
+  "method": "per-site address sets, successor sets, and ordered branch-outcome and address sequences; sign, 2 keys, same signing randomness",
+  "functions": [
+   "comp_encode"
+  ],
+  "covers": [
+   "comp_encode"
+  ],
+  "verdict": "PUBLIC_DATA",
+  "detail": "codec.c:335 branches on the sign of s2 coefficients, which are the published signature; codec.c:368 loop count follows the encoded length (public). Other codec sites identical",
+  "locations": [
+   "codec.c:317",
+   "codec.c:335",
+   "codec.c:368",
+   "codec.c:383"
+  ]
+ },
+ {
+  "target": "falcon/pqclean-clean",
+  "build": "gcc -O2",
+  "method": "per-site address sets, successor sets, and ordered branch-outcome and address sequences; sign, 2 keys, same signing randomness",
+  "functions": [
+   "trim_i8_decode",
+   "complete_private",
+   "sign_dyn"
+  ],
+  "covers": [
+   "trim_i8_decode",
+   "complete_private",
+   "do_sign_dyn"
+  ],
+  "verdict": "REFUTED",
+  "detail": "codec.c:282/317/383, sign.c:946, vrfy.c:726/739: same counts, sets and ordered sequences under both keys",
+  "locations": [
+   "codec.c:282",
+   "sign.c:946",
+   "vrfy.c:726",
+   "vrfy.c:739"
+  ]
+ }
+]

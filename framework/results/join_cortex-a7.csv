@@ -1,0 +1,34 @@
+target,function,target_insns,secret_operand_seen_on_host
+falcon/pqclean-clean,shake128,udiv@-Os,no
+falcon/pqclean-clean,shake256,udiv@-Os,no
+falcon/pqclean-clean,solve_NTRU_intermediate,sdiv@-Os,no
+hqc/pqclean-clean,reed_solomon_decode,udiv@-Os,no
+hqc/pqclean-clean,seedexpander,udiv@-O0,no
+hqc/pqclean-clean,shake128,udiv@-Os,no
+hqc/pqclean-clean,shake256,udiv@-Os,no
+mldsa/mldsa-native,mldsa_polyvec_matrix_expand_eager,udiv@-Os,no
+mldsa/pqclean-clean,poly_uniform,udiv@-Os,no
+mldsa/pqclean-clean,shake128,udiv@-Os,no
+mldsa/pqclean-clean,shake256,udiv@-Os,no
+mldsa/pqcrystals-ref,poly_uniform,udiv@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake128,udiv@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake256,udiv@-Os,no
+mlkem/mlkem-native,mlkem_shake256x4,udiv@-Os,no
+mlkem/pqclean-clean,shake128,udiv@-Os,no
+mlkem/pqclean-clean,shake256,udiv@-Os,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake128,udiv@-Os,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake256,udiv@-Os,no
+slhdsa/pqclean-clean,shake128,udiv@-Os,no
+slhdsa/pqclean-clean,shake256,udiv@-Os,no
+slhdsa/slhdsa-c,gen_len2,udiv@-Os,no
+slhdsa/slhdsa-c,get_len,udiv@-Os,no
+slhdsa/slhdsa-c,get_len1,udiv@-O0,no
+slhdsa/slhdsa-c,slh_sig_sz,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,slh_verify_digest,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,wots_csum,udiv@-O2 udiv@-O3 udiv@-Os,no
+slhdsa/slhdsa-c,wots_pk_from_sig,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,wots_sign,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_node,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_pk_from_sig,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_sign,udiv@-O2 udiv@-O3,no
+slhdsa/sphincsplus-ref,shake256,udiv@-Os,no

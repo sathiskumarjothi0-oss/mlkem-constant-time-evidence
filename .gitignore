@@ -1,9 +1,9 @@
-third_party/
-build/
-results-local/
-__pycache__/
 *.o
-agent_h/
+__pycache__/
 agent_bin/
-mbin/
+agent_h/
 bin/
+build/
+mbin/
+results-local/
+third_party/

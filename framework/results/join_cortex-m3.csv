@@ -1,4 +1,36 @@
 target,function,target_insns,secret_operand_seen_on_host
+falcon/pqclean-clean,fpr_expm_p63,umull@-O0 umull@-O2 umull@-O3 umull@-Os,yes
+falcon/pqclean-clean,fpr_mul,umull@-O0 umull@-O2 umull@-O3 umull@-Os,yes
+falcon/pqclean-clean,keygen,umlal@-O2 umlal@-O3 umull@-O2 umull@-O3 umull@-Os,no
+falcon/pqclean-clean,make_fg,umlal@-O3 umull@-O3,no
+falcon/pqclean-clean,make_fg_step,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,modp_NTT2_ext,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,modp_R2,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,modp_iNTT2_ext,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,modp_mkgm2,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,modp_montymul,umull@-O0 umull@-Os,no
+falcon/pqclean-clean,modp_poly_rec_res,umull@-O2,no
+falcon/pqclean-clean,poly_sub_scaled,umull@-O2 umull@-O3 umull@-Os,no
+falcon/pqclean-clean,poly_sub_scaled_ntt,umull@-O2 umull@-O3,no
+falcon/pqclean-clean,shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+falcon/pqclean-clean,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+falcon/pqclean-clean,solve_NTRU_binary_depth1,umlal@-O3 umull@-O3,no
+falcon/pqclean-clean,solve_NTRU_intermediate,sdiv@-Os smull@-O0 smull@-O2 smull@-O3 umull@-O2 umull@-O3,no
+falcon/pqclean-clean,zint_add_mul_small,umull@-O0,no
+falcon/pqclean-clean,zint_add_scaled_mul_small,umull@-O0,no
+falcon/pqclean-clean,zint_bezout,umull@-O0,no
+falcon/pqclean-clean,zint_co_reduce,umull@-O0,no
+falcon/pqclean-clean,zint_co_reduce_mod,umlal@-O2 umlal@-O3 umlal@-Os umull@-O0 umull@-O2 umull@-O3 umull@-Os,no
+falcon/pqclean-clean,zint_mod_small_unsigned,umull@-O2,no
+falcon/pqclean-clean,zint_mul_small,umlal@-Os umull@-O0,no
+falcon/pqclean-clean,zint_rebuild_CRT,umlal@-O2 umlal@-O3 umlal@-Os umull@-O2 umull@-O3,no
+hqc/pqclean-clean,compute_error_values,umull@-O0,no
+hqc/pqclean-clean,reduce,umull@-O0,yes
+hqc/pqclean-clean,reed_solomon_decode,udiv@-Os umull@-O2 umull@-O3,no
+hqc/pqclean-clean,seedexpander,udiv@-O0,no
+hqc/pqclean-clean,shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+hqc/pqclean-clean,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+hqc/pqclean-clean,vect_set_random_fixed_weight,umull@-O2 umull@-O3 umull@-Os,yes
 mldsa/mldsa-native,compute_pack_t0_t1,smlal@-O3 smull@-O3,no
 mldsa/mldsa-native,fqmul,umull@-O0,yes
 mldsa/mldsa-native,fqscale,umull@-O0,yes

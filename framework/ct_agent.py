@@ -15,7 +15,9 @@ Output: agent_report.json + agent_report.md
 
 Taxonomy: REAL_LEAK | COMPILER_INDUCED | MODEL_SPECIFIC (only on some cores) |
           ACCEPTED_BY_DESIGN (e.g. rejection-sampling outcome) |
-          PUBLIC_BY_RECONSTRUCTION (value is recomputable from public outputs) | NEEDS_HUMAN
+          PUBLIC_BY_RECONSTRUCTION (value is recomputable from public outputs) |
+          PUBLIC_DATA (the tainted value is itself published, e.g. signature encoding) |
+          TAINT_ARTEFACT (dual execution shows no secret-dependent behaviour) | NEEDS_HUMAN
 
 Backends: --llm replay:<file.json>  (recorded responses; reproducible)
           --llm anthropic            (needs ANTHROPIC_API_KEY; model from CT_AGENT_MODEL)
@@ -27,12 +29,28 @@ from targets import T, REGIONS, P
 
 V = os.environ.get("CTGRIND", "/opt/ctgrind/bin/valgrind")
 FLAGS = ["-O0", "-O1", "-O2", "-O3", "-Os", "-O2 NOVEC"]
-SITE_RE = re.compile(r"==\d+== (Conditional jump or move depends on uninitialised value\(s\)|Use of uninitialised value of size \d+|Variable-time [^\n]*?depends on secret[^\n]*)\n==\d+==    at 0x[0-9A-F]+: ([A-Za-z0-9_.]+) \(([^)]*)\)")
+SITE_RE = re.compile(r"==\d+== (Conditional jump or move depends on uninitialised value\(s\)|Use of uninitialised value of size \d+|Variable-time [^\n]*?depends on secret[^\n]*)\n==\d+==    at 0x([0-9A-F]+): ([A-Za-z0-9_.]+) \(([^)]*)\)")
+PIE_BASE = 0x108000   # where Valgrind (amd64) loads a PIE executable
 
 
-def kind_of(msg):
+def insn_at(exe, ip):
+    """Disassemble the instruction Valgrind reported (PIE executables are loaded at PIE_BASE)."""
+    off = ip - PIE_BASE if ip >= PIE_BASE else ip
+    d = subprocess.run(["objdump", "-d", "--no-show-raw-insn", f"--start-address={off:#x}", f"--stop-address={off+16:#x}", exe],
+                       capture_output=True, text=True).stdout
+    m = re.search(rf"^\s*{off:x}:\s+(.+)$", d, re.M)
+    return m.group(1).strip() if m else ""
+
+
+def kind_of(msg, insn=""):
+    """memcheck's 'Use of uninitialised value' covers every operand that must be defined:
+    memory addresses, but also e.g. vector shift counts. Look at the instruction to tell them apart."""
     if msg.startswith("Conditional"): return "branch"
-    if msg.startswith("Use of"): return "address"
+    if msg.startswith("Use of"):
+        mnem = insn.split()[0] if insn else ""
+        if re.match(r"v?ps[rl]l|v?psra|v?psrl|vpsllv|vpsrlv|sh[lr]x|sarx", mnem) and "(" not in insn: return "shift-count"
+        if "(" in insn or mnem.startswith(("call", "jmp")): return "address"
+        return "operand"
     return "vartime:" + re.sub(r"Variable-time (.*?) depends.*", r"\1", msg)
 
 
@@ -52,7 +70,11 @@ def build(name, cc, fl, body=None, tag=None):
 
 def sites(exe, model="default"):
     out = subprocess.run([V, "--error-limit=no", f"--ct-vartime={model}", exe], capture_output=True, text=True, timeout=1800).stderr
-    return {(kind_of(m), fn.split(".")[0], norm_loc(loc)) for m, fn, loc in SITE_RE.findall(out)}
+    res = set()
+    for m, ip, fn, loc in SITE_RE.findall(out):
+        insn = insn_at(exe, int(ip, 16)) if m.startswith("Use of") else ""
+        res.add((kind_of(m, insn), fn.split(".")[0], norm_loc(loc)))
+    return res
 
 
 def marked_body(name, regions):
@@ -133,12 +155,31 @@ def triage_prompt(c):
             f"Kind: {c['kind']} at {c['location']} in {', '.join(c['functions'])}.\n"
             f"Present in {c['n_builds']}/12 builds: {', '.join(c['builds'])}.\n"
             f"Secret components reaching it: {', '.join(c['secret_components'])}.\n"
-            "Classify as REAL_LEAK, COMPILER_INDUCED, MODEL_SPECIFIC, ACCEPTED_BY_DESIGN, PUBLIC_BY_RECONSTRUCTION or NEEDS_HUMAN, citing these facts.")
+            "Classify as REAL_LEAK, COMPILER_INDUCED, MODEL_SPECIFIC, ACCEPTED_BY_DESIGN, PUBLIC_BY_RECONSTRUCTION, PUBLIC_DATA, TAINT_ARTEFACT or NEEDS_HUMAN, citing these facts.")
+
+
+RELATIONAL = []
+def relational_for(c):
+    """Dual-execution results (ct_confirm.py) that cover this cluster: same target, a build the
+    cluster occurs in, and all of the cluster's functions inside the traced code."""
+    hits = []
+    for r in RELATIONAL:
+        if r["target"] != c["target"] or "tree" in r and "fixed" not in r["tree"] and c["target"].startswith("mlkem"): continue
+        b = r["build"]; fns = {re.sub(r"^PQCLEAN_[A-Z0-9_]+?_CLEAN_", "", f) for f in c["functions"]}
+        cov = {re.sub(r"^PQCLEAN_[A-Z0-9_]+?_CLEAN_", "", f) for f in r["covers"]}
+        if "locations" in r and c["location"] not in r["locations"]: continue   # per-site result
+        if b in c["builds"] and fns <= cov:
+            hits.append(r)
+    return hits
 
 
 def evidence_level(c, verdict):
     """What backs the verdict: machine facts or only the model's reasoning."""
     cls = verdict.get("class")
+    rel = relational_for(c)
+    if rel:
+        v = "; ".join(f'{r["verdict"]} under {r["build"]} ({r["method"]})' for r in rel)
+        return f"machine-checked (dual execution: {v})"
     if cls == "COMPILER_INDUCED" and c["compiler_dependent"]: return "machine-checked (build differential)"
     if cls == "PUBLIC_BY_RECONSTRUCTION" and c["secret_components"] and all(s in ("SK.prf",) for s in c["secret_components"]):
         return "machine-checked (only SK.prf -> R, which is published in the signature)"
@@ -150,14 +191,17 @@ def main():
     ap.add_argument("--targets", default=",".join(T)); ap.add_argument("--model", default="default")
     ap.add_argument("--llm", default="none"); ap.add_argument("--out", default="agent_report")
     ap.add_argument("--reuse", help="reuse stage 1-4 results from an earlier report JSON")
+    ap.add_argument("--relational", help="dual-execution results from ct_confirm.py (JSON list)")
     a = ap.parse_args()
     llm = LLM(a.llm)
+    if a.relational: RELATIONAL.extend(json.load(open(a.relational)))
     report = {"model": a.model, "llm": a.llm, "clusters": [], "declassifications": {}}
     prev = json.load(open(a.reuse)) if a.reuse else None
     for name in a.targets.split(","):
         cl = [c for c in prev["clusters"] if c["target"] == name] if prev else analyse(name, a.model)
         for c in cl:
             v = llm.ask(c["id"], triage_prompt(c)); c["triage"] = v; c["evidence_level"] = evidence_level(c, v)
+            c["relational"] = [{k: r[k] for k in ("build", "verdict", "detail")} for r in relational_for(c)]
         report["clusters"] += cl
         print(f"{name}: {len(cl)} clusters", file=sys.stderr)
     for lib, root in [("mlkem-native", f"{P}/mlkem-native/mlkem/src"), ("mldsa-native", f"{P}/mldsa-native/mldsa/src")]:

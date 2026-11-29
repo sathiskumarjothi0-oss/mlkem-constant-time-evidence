@@ -116,13 +116,15 @@ python3 tools/ct-repair/verify_repair.py \
 
 **Limits:** ctgrind-vt runs on the host ISA (here x86-64), so the operation classes act as a proxy for what the target core does. That is why `verify_repair.py` also scans the real target machine code. The leakage models are hand-written from vendor documentation and literature and still need on-device measurement (step 2). None of this proves the candidate is faster or slower on M3; it has not been run on hardware.
 
-### 9. SlashGuard framework: all three NIST PQC standards, per-core verdicts, agentic triage and repair ([`framework/FRAMEWORK.md`](framework/FRAMEWORK.md))
-The tools above are now one pipeline, run over **ML-KEM, ML-DSA and SLH-DSA in nine implementations (108 builds)**:
-- **0 secret-dependent divisions/FP operations in all 108 builds**; all three ML-KEM implementations and mldsa-native report nothing at all.
-- **Cortex-M3: 17 functions in 6 libraries** where secret data meets a variable-time long multiply; **Cortex-M4: 0**. This matches the known Cortex-M3 analysis of Greconici, Kannwischer and Sprenkels (TCHES 2021), found automatically.
-- **Same division verdicts as the KyberSlash authors' Valgrind patch on all 144 binaries.**
-- **Agent layer:** 30 report clusters triaged (10 machine-checked as public, 6 flagged for human review); 24 library declassifications audited (2 flagged for combined-channel threat models); two Cortex-M3 repairs **proven equivalent with CBMC**. One repair shows GCC re-fusing a constant-time rewrite back into `smull`, which only the machine-code gate caught.
-- AI verdicts and proposals in this run were written by Claude in-session and recorded as replay files; the deterministic stages and every gate ran for real. See *Limits* in FRAMEWORK.md.
+### 9. SlashGuard framework: five PQC algorithms, per-core verdicts, dual-execution confirmation, agentic triage and repair ([`framework/FRAMEWORK.md`](framework/FRAMEWORK.md))
+The tools above are now one pipeline, run over **ML-KEM, ML-DSA, SLH-DSA, HQC and Falcon in 11 implementations (132 builds)**:
+- **0 secret-dependent divisions/FP operations in all 132 builds**; all three ML-KEM implementations and mldsa-native report nothing at all.
+- **Dual execution separates real leaks from taint artefacts.** Each build runs twice with different secret keys and the same public input, and the traces are compared. It **independently rediscovered CVE-2025-52473** in PQClean's HQC (clang emits a secret-dependent `je` in `vect_set_random_fixed_weight`; traces diverge at event 69,620,116). It **refuted** gcc's HQC reports (218,585,913 identical events). In Falcon it **confirmed** a gcc-introduced branch in `fpr_floor` inside the Gaussian sampler, the same class wolfSSL hardened in 2026. Both confirmed issues are known classes in archived PQClean code, not new disclosures.
+- **Per-core candidates:** Cortex-M3 **21** functions (long multiply on secrets, incl. Falcon `fpr_mul`); RISC-V without Zkt **14** (`mul`/`mulhu`); Cortex-M4, Cortex-A7 and RISC-V with Zkt **0**. The M3 result matches Greconici, Kannwischer and Sprenkels (TCHES 2021).
+- **Rejected ML-DSA challenges, quantified:** an ideal cache-line observer of `poly_challenge` learns 24–52 of 153.8 support bits for ML-DSA-44 and no sign bits, so 141–169 bits of a rejected challenge remain. A cache channel alone does not give the challenge; an exact-address channel does.
+- **Agent layer:** 63 clusters triaged, **37 machine-checked** (21 by dual execution); 24 library declassifications audited; two Cortex-M3 repairs **proven equivalent with CBMC**, one of which GCC re-fused into `smull` until the machine-code gate caught it.
+- **CI** ([`.github/workflows/ci.yml`](.github/workflows/ci.yml)) replays the triage and leakage model, and runs known-answer controls: ctgrind-vt unit test, KyberSlash (caught; stock memcheck blind), fixed Kyber (clean), Clangover by dual execution (confirmed) and its fix (refuted).
+- AI verdicts and proposals in this run were written by Claude in-session and recorded as replay files; the deterministic stages and every gate ran for real. No hardware measurements yet. See *Limits* in FRAMEWORK.md.
 
 ---
 
@@ -173,7 +175,9 @@ scripts/
   plot_figures.py
 tools/ctgrind-vt/    Valgrind patch + build script + unit test (section 7)
 tools/ct-repair/     verify_repair.py, ct_repair_agent.py (G1 proof · G2 ctgrind · G3 ISA), tasks, replay log
-framework/           SlashGuard: 9-implementation matrix, ISA scan, taint×ISA join, ct_agent, results (section 9)
+framework/           SlashGuard: 11-implementation matrix, ISA scan (5 core models), taint×ISA join,
+                     ct_confirm (dual execution), ct_agent, challenge_leak, ci_check, results (section 9)
+.github/workflows/   CI: replay checks and known-answer controls
 scripts/ctgrind_matrix.sh   reproduce the ctgrind-vt matrix
 results/             logs, disassembly, CSVs from the published run
 results/samples/     raw per-decapsulation cycle counts (gzip CSV)

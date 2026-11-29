@@ -1,13 +1,13 @@
 {
  "f9b39698d9": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "a447a62e7e": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "b59fa20220": {
   "class": "ACCEPTED_BY_DESIGN",
@@ -26,8 +26,8 @@
  },
  "435c307520": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "ba08e3dd6f": {
   "class": "ACCEPTED_BY_DESIGN",
@@ -41,13 +41,13 @@
  },
  "9db6429fe0": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "3ef2b4eb19": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "ea9c0193e9": {
   "class": "ACCEPTED_BY_DESIGN",
@@ -66,8 +66,8 @@
  },
  "d09793daa7": {
   "class": "NEEDS_HUMAN",
-  "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
-  "confidence": 0.6
+  "rationale": "SampleInBall: secret-indexed load/store of c[b], reached only by K (mask seed), i.e. by the challenge of the current attempt. Accepted challenges are public; rejected ones are not (Zhou et al. 2025 use them with power leakage). Quantified by challenge_leak.py, with the access model validated against lackey traces of the real binary: an ideal, noise-free 64-byte cache-line observer of ML-DSA-44 learns 24-52 of the 153.8 support bits and none of the 39 sign bits, so 141-169 bits of the rejected challenge remain. A cache channel alone does not give the rejected challenge; a 4-byte (exact-address) observer gives the full support. Partial leakage; risk depends on combining it with another channel. Not a standalone break.",
+  "confidence": 0.75
  },
  "86410e2ddb": {
   "class": "ACCEPTED_BY_DESIGN",
@@ -243,5 +243,170 @@
   "class": "VALID",
   "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
   "confidence": 0.9
+ },
+ "cf7aec2d6a": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "e34202fdc7": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "cc6e086076": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "020a703ca1": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "da7d348794": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "e30891f4f3": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "gcc-only taint report in base_mul (shift-and-add GF(2)[x] multiply). Dual execution of full HQC decaps under two keys (gcc -O2) gave 218,585,913 identical events, so the secret term cancels after gcc's induction-variable rewrite: a taint artefact, not a leak.",
+  "confidence": 0.9
+ },
+ "180f65443a": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "single_bit_mask under gcc: same refuted full-trace dual execution as base_mul (gcc -O2). Source is branchless; the report does not survive relational checking.",
+  "confidence": 0.85
+ },
+ "108828e434": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "base_mul branch under clang. Clang HQC decaps diverges earlier (vect_set_random_fixed_weight, event 69.6M), so the dual-execution run does not reach a clean verdict for this site. Same source refuted under gcc; inspect clang's emitted code before deciding.",
+  "confidence": 0.5
+ },
+ "d4accbbdef": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "base_mul branch under clang. Clang HQC decaps diverges earlier (vect_set_random_fixed_weight, event 69.6M), so the dual-execution run does not reach a clean verdict for this site. Same source refuted under gcc; inspect clang's emitted code before deciding.",
+  "confidence": 0.5
+ },
+ "170fff7caa": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "gf_carryless_mul branch reported only under clang -O1; gcc builds of the same source are clean. Build differential points at compiler-introduced control flow on decoder data derived from the secret. Same family as CVE-2025-52473.",
+  "confidence": 0.7
+ },
+ "260bbd077d": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "gf_carryless_mul branch reported only under clang -O1; gcc builds of the same source are clean. Build differential points at compiler-introduced control flow on decoder data derived from the secret. Same family as CVE-2025-52473.",
+  "confidence": 0.7
+ },
+ "7bf9b1d816": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "Reed-Solomon decoder (compute_elp / compute_error_values) branch reported only under clang builds; gcc builds are clean. Decoder input is the noisy codeword, which depends on the secret. Compiler-induced per build differential; CVE-2025-52473 class (HQC reference with clang above -O0), fixed upstream in liboqs 0.14.0 but not in archived PQClean.",
+  "confidence": 0.75
+ },
+ "b61d952560": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "Reed-Solomon decoder (compute_elp / compute_error_values) branch reported only under clang builds; gcc builds are clean. Decoder input is the noisy codeword, which depends on the secret. Compiler-induced per build differential; CVE-2025-52473 class (HQC reference with clang above -O0), fixed upstream in liboqs 0.14.0 but not in archived PQClean.",
+  "confidence": 0.75
+ },
+ "b98a7c8b83": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "Reed-Solomon decoder (compute_elp / compute_error_values) branch reported only under clang builds; gcc builds are clean. Decoder input is the noisy codeword, which depends on the secret. Compiler-induced per build differential; CVE-2025-52473 class (HQC reference with clang above -O0), fixed upstream in liboqs 0.14.0 but not in archived PQClean.",
+  "confidence": 0.75
+ },
+ "61f2056fd5": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "Reed-Solomon decoder (compute_elp / compute_error_values) branch reported only under clang builds; gcc builds are clean. Decoder input is the noisy codeword, which depends on the secret. Compiler-induced per build differential; CVE-2025-52473 class (HQC reference with clang above -O0), fixed upstream in liboqs 0.14.0 but not in archived PQClean.",
+  "confidence": 0.75
+ },
+ "ccf28e088c": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "vect_set_random_fixed_weight: clang emits cmp/je on index_tab[j]==i (vector.c:106-108). Dual execution CONFIRMED divergence at event 69,620,116 (clang -O3). Rediscovery of CVE-2025-52473 in archived PQClean HQC; not new.",
+  "confidence": 0.95
+ },
+ "2b76ec9b24": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "Falcon fpr emulation under clang -O2/-O3: taint reaches a shift count / vector lane. Per-site dual execution (sign, 2 keys, same signing randomness): identical counts, address and successor sets, and ordered outcome and address sequences. Taint artefact.",
+  "confidence": 0.85
+ },
+ "a4aa12b467": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "Falcon fpr emulation under clang -O2/-O3: taint reaches a shift count / vector lane. Per-site dual execution (sign, 2 keys, same signing randomness): identical counts, address and successor sets, and ordered outcome and address sequences. Taint artefact.",
+  "confidence": 0.85
+ },
+ "c4e69c1c0e": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "Falcon fpr emulation under clang -O2/-O3: taint reaches a shift count / vector lane. Per-site dual execution (sign, 2 keys, same signing randomness): identical counts, address and successor sets, and ordered outcome and address sequences. Taint artefact.",
+  "confidence": 0.85
+ },
+ "0a0e0204fb": {
+  "class": "TAINT_ARTEFACT",
+  "rationale": "Falcon fpr emulation under clang -O2/-O3: taint reaches a shift count / vector lane. Per-site dual execution (sign, 2 keys, same signing randomness): identical counts, address and successor sets, and ordered outcome and address sequences. Taint artefact.",
+  "confidence": 0.85
+ },
+ "ca34ef7064": {
+  "class": "COMPILER_INDUCED",
+  "rationale": "fpr_floor (fpr.h:352): the source clamp is branchless, but every gcc build (-O0 to -O3, -Os) emits a conditional jump for it; at -O2 it is 'sub $0x3fe; js' on the exponent of the sampler centre mu (|mu| < 0.5). Dual execution CONFIRMED: same count (1024) under both keys, different ordered outcome sequence. Clang keeps it branch-free. Same class as the optimizer-introduced fpr_floor branch hardened in wolfSSL PR #11639; not a new class.",
+  "confidence": 0.9
+ },
+ "229b8245ac": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling loop in the Falcon Gaussian sampler. Iteration count varies by design and is treated as public by the isochronous-sampler analysis (Howe et al. 2020); dual execution shows only count differences at the loop exit.",
+  "confidence": 0.8
+ },
+ "3eb538e53f": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling loop in the Falcon Gaussian sampler. Iteration count varies by design and is treated as public by the isochronous-sampler analysis (Howe et al. 2020); dual execution shows only count differences at the loop exit.",
+  "confidence": 0.8
+ },
+ "3ed2879eb4": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling loop in the Falcon Gaussian sampler. Iteration count varies by design and is treated as public by the isochronous-sampler analysis (Howe et al. 2020); dual execution shows only count differences at the loop exit.",
+  "confidence": 0.8
+ },
+ "f884267134": {
+  "class": "PUBLIC_DATA",
+  "rationale": "comp_encode branches on the s2 coefficients being encoded, which are the published signature. The taint comes from the secret basis but the value is released; the compression retry loop count is public too.",
+  "confidence": 0.8
+ },
+ "855790a1e5": {
+  "class": "PUBLIC_DATA",
+  "rationale": "comp_encode branches on the s2 coefficients being encoded, which are the published signature. The taint comes from the secret basis but the value is released; the compression retry loop count is public too.",
+  "confidence": 0.8
+ },
+ "b2d92c31b1": {
+  "class": "PUBLIC_DATA",
+  "rationale": "comp_encode branches on the s2 coefficients being encoded, which are the published signature. The taint comes from the secret basis but the value is released; the compression retry loop count is public too.",
+  "confidence": 0.8
+ },
+ "5293c4797f": {
+  "class": "PUBLIC_DATA",
+  "rationale": "comp_encode branches on the s2 coefficients being encoded, which are the published signature. The taint comes from the secret basis but the value is released; the compression retry loop count is public too.",
+  "confidence": 0.8
+ },
+ "f3e123ff7b": {
+  "class": "PUBLIC_DATA",
+  "rationale": "comp_encode branches on the s2 coefficients being encoded, which are the published signature. The taint comes from the secret basis but the value is released; the compression retry loop count is public too.",
+  "confidence": 0.8
+ },
+ "525a78dbb1": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "trim_i8_decode range check on secret-key bytes during key loading: it only rejects malformed keys, and dual execution shows identical behaviour for valid keys.",
+  "confidence": 0.8
+ },
+ "9788bf1f7d": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "complete_private validity check (key reconstruction); it only distinguishes invalid keys. Dual execution identical for valid keys.",
+  "confidence": 0.8
+ },
+ "9c335e4258": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "complete_private validity check (key reconstruction); it only distinguishes invalid keys. Dual execution identical for valid keys.",
+  "confidence": 0.8
+ },
+ "f9d119d12d": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "do_sign_dyn loop exit (sign.c:946): restart on norm bound failure, which is public rejection. Dual execution identical (1 execution under both keys).",
+  "confidence": 0.75
  }
 }

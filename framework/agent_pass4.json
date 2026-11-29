@@ -1,0 +1,2219 @@
+{
+ "model": "default",
+ "llm": "none",
+ "clusters": [
+  {
+   "id": "f9b39698d9",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "address",
+   "location": "poly.c:517",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "a447a62e7e",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "address",
+   "location": "poly.c:518",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "b59fa20220",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "packing.c:178",
+   "functions": [
+    "pqcrystals_dilithium3_ref_pack_sig"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ff77f395ed",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:0",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "4fbf3cd884",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:285",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "435c307520",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:515",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ba08e3dd6f",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "rounding.c:68",
+   "functions": [
+    "pqcrystals_dilithium3_ref_make_hint"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "74d8670d10",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "sign.c:182",
+   "functions": [
+    "pqcrystals_dilithium3_ref_signature_internal"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "9db6429fe0",
+   "target": "mldsa/pqclean-clean",
+   "kind": "address",
+   "location": "poly.c:508",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "3ef2b4eb19",
+   "target": "mldsa/pqclean-clean",
+   "kind": "address",
+   "location": "poly.c:509",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ea9c0193e9",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "packing.c:193",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_pack_sig"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "28b7ae872a",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:0",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "155bcaefac",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:287",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "d09793daa7",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:506",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "86410e2ddb",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "rounding.c:63",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_make_hint"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "cfd4ef83b5",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:187",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature_ctx"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "e4845c783a",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "utilsx1.c:65",
+   "functions": [
+    "SPX_treehashx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "eda456266e",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:28",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ff7d096c45",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:41",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O3"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "d4245fd8fe",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:57",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "2241937a5d",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "utilsx1.c:67",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_treehashx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "f065e49c57",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:28",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "e093d6fadd",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:41",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O3"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "97785be80f",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:57",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "7441d14a8d",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:186",
+   "functions": [
+    "xmss_node"
+   ],
+   "builds": [
+    "gcc -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "48d82d47dc",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:272",
+   "functions": [
+    "xmss_pk_from_sig"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "64b3b72b15",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:371",
+   "functions": [
+    "fors_node"
+   ],
+   "builds": [
+    "gcc -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "812f3d3dbf",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:452",
+   "functions": [
+    "fors_pk_from_sig"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "b252328a57",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_shake.c:166",
+   "functions": [
+    "shake_chain"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "133c136773",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_shake.c:177",
+   "functions": [
+    "shake_chain"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "cf7aec2d6a",
+   "target": "hqc/pqclean-clean",
+   "kind": "address",
+   "location": "gf2x.c:52",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec"
+   ],
+   "n_builds": 3,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "e34202fdc7",
+   "target": "hqc/pqclean-clean",
+   "kind": "address",
+   "location": "gf2x.c:64",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec"
+   ],
+   "n_builds": 3,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "170fff7caa",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf.c:87",
+   "functions": [
+    "gf_carryless_mul"
+   ],
+   "builds": [
+    "clang -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "260bbd077d",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf.c:98",
+   "functions": [
+    "gf_carryless_mul"
+   ],
+   "builds": [
+    "clang -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "cc6e086076",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf2x.c:50",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec"
+   ],
+   "n_builds": 3,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "108828e434",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf2x.c:52",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "clang -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "020a703ca1",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf2x.c:62",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec"
+   ],
+   "n_builds": 3,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "d4accbbdef",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "gf2x.c:64",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3"
+   ],
+   "n_builds": 4,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "7bf9b1d816",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "reed_solomon.c:0",
+   "functions": [
+    "compute_error_values"
+   ],
+   "builds": [
+    "clang -O3"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "b61d952560",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "reed_solomon.c:132",
+   "functions": [
+    "compute_elp"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "b98a7c8b83",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "reed_solomon.c:232",
+   "functions": [
+    "compute_error_values"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -Os"
+   ],
+   "n_builds": 3,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "61f2056fd5",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "reed_solomon.c:264",
+   "functions": [
+    "compute_error_values"
+   ],
+   "builds": [
+    "clang -Os"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ccf28e088c",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "vector.c:108",
+   "functions": [
+    "PQCLEAN_HQC128_CLEAN_vect_set_random_fixed_weight"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "180f65443a",
+   "target": "hqc/pqclean-clean",
+   "kind": "branch",
+   "location": "vector.c:33",
+   "functions": [
+    "single_bit_mask"
+   ],
+   "builds": [
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "da7d348794",
+   "target": "hqc/pqclean-clean",
+   "kind": "operand",
+   "location": "gf2x.c:50",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O2 novec"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "e30891f4f3",
+   "target": "hqc/pqclean-clean",
+   "kind": "operand",
+   "location": "gf2x.c:62",
+   "functions": [
+    "base_mul"
+   ],
+   "builds": [
+    "gcc -O2 novec"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "seed (x,y)"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "2b76ec9b24",
+   "target": "falcon/pqclean-clean",
+   "kind": "address",
+   "location": "fpr.h:305",
+   "functions": [
+    "fpr_rint"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O3"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "a4aa12b467",
+   "target": "falcon/pqclean-clean",
+   "kind": "address",
+   "location": "sign.c:944",
+   "functions": [
+    "do_sign_dyn"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O3"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "f884267134",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:0",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_comp_encode"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "525a78dbb1",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:282",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_trim_i8_decode"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "855790a1e5",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:317",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_comp_encode"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "b2d92c31b1",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:335",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_comp_encode"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "5293c4797f",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:368",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_comp_encode"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "f3e123ff7b",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "codec.c:383",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_comp_encode"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "ca34ef7064",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "fpr.h:352",
+   "functions": [
+    "fpr_floor"
+   ],
+   "builds": [
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 6,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "229b8245ac",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:1069",
+   "functions": [
+    "BerExp"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "3eb538e53f",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:1070",
+   "functions": [
+    "BerExp"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 4,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "3ed2879eb4",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:1155",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_sampler"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 8,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "f9d119d12d",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:946",
+   "functions": [
+    "do_sign_dyn"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "9788bf1f7d",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "vrfy.c:726",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_complete_private"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "f"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "9c335e4258",
+   "target": "falcon/pqclean-clean",
+   "kind": "branch",
+   "location": "vrfy.c:739",
+   "functions": [
+    "PQCLEAN_FALCON512_CLEAN_complete_private"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "c4e69c1c0e",
+   "target": "falcon/pqclean-clean",
+   "kind": "operand",
+   "location": "fpr.h:127",
+   "functions": [
+    "fpr_ursh"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O3"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  },
+  {
+   "id": "0a0e0204fb",
+   "target": "falcon/pqclean-clean",
+   "kind": "operand",
+   "location": "fpr.h:128",
+   "functions": [
+    "fpr_ursh"
+   ],
+   "builds": [
+    "clang -O2",
+    "clang -O3"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "F",
+    "f",
+    "g"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "no AI backend configured",
+    "backend": "none"
+   },
+   "evidence_level": "model-asserted; needs human review",
+   "relational": []
+  }
+ ],
+ "declassifications": {
+  "mlkem-native": [
+   {
+    "file": "indcpa.c",
+    "line": 495,
+    "what": "MLK_CT_TESTING_DECLASSIFY(publicseed, MLKEM_SYMBYTES);",
+    "rationale": "/* * Declassify the public seed. * Required to use it in conditional-branches in rejection sampling. * This is needed because all output of randombytes is marked as secret * (=undefined) */",
+    "id": "552e7f2ea5",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "indcpa.c",
+    "line": 573,
+    "what": "MLK_CT_TESTING_DECLASSIFY(seed, MLKEM_SYMBYTES);",
+    "rationale": "/* * Declassify the public seed. * Required to use it in conditional-branches in rejection sampling. * This is needed because in re-encryption the publicseed originated from sk * which is marked undefined. */",
+    "id": "eb5c2f0c06",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 98,
+    "what": "MLK_CT_TESTING_DECLASSIFY(sk + MLKEM_INDCPA_SECRETKEYBYTES,",
+    "rationale": "/* Declassify the public part of the secret key */",
+    "id": "8e124c3cc4",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 100,
+    "what": "MLK_CT_TESTING_DECLASSIFY(",
+    "rationale": "",
+    "id": "6632365fed",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 184,
+    "what": "MLK_CT_TESTING_DECLASSIFY(&ret, sizeof(ret));",
+    "rationale": "/* The result of the PCT is public. */",
+    "id": "d623ff405f",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 253,
+    "what": "MLK_CT_TESTING_DECLASSIFY(pk, MLKEM_INDCCA_PUBLICKEYBYTES);",
+    "rationale": "/* Declassify public key */",
+    "id": "62ab4cd3ab",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   }
+  ],
+  "mldsa-native": [
+   {
+    "file": "sign.c",
+    "line": 449,
+    "what": "MLD_CT_TESTING_DECLASSIFY(rho, MLDSA_SEEDBYTES);",
+    "rationale": "/* Constant time: rho is part of the public key and, hence, public. */",
+    "id": "1e00210852",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 477,
+    "what": "MLD_CT_TESTING_DECLASSIFY(pk, MLDSA_CRYPTO_PUBLICKEYBYTES);",
+    "rationale": "/* Constant time: pk is the public key, inherently public data */",
+    "id": "c6fdc9a90c",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 665,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&z_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: It is fine (and prohibitively expensive to avoid) * to leak the result of the norm check and which polynomial in z caused a * rejection. It would even be okay to leak which coefficient led to * rejection as the candidate signature will be discarded anyway. * See Section 5.5 of @[Round3_Spec]. */",
+    "id": "8d6238e4c1",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 845,
+    "what": "MLD_CT_TESTING_DECLASSIFY(challenge_bytes, MLDSA_CTILDEBYTES);",
+    "rationale": "/* Constant time: Leaking challenge_bytes does not reveal any information * about the secret key as H() is modelled as random oracle. * This also applies to challenges for rejected signatures. * See Section 5.5 of @[Round3_Spec]. */",
+    "id": "0d153b28eb",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 927,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&w0_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: w0_invalid may be leaked, as z has been accepted (see * the ordering comment above). */",
+    "id": "e51e123575",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 945,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&h_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: h_invalid may be leaked, as z has been accepted (see * the ordering comment above). */",
+    "id": "e5d194ff31",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 967,
+    "what": "MLD_CT_TESTING_DECLASSIFY(w0, sizeof(*w0));",
+    "rationale": "/* Constant time: At this point all norm checks have passed and we, hence, * know that the signature does not leak any secret information. * Consequently, any value that can be computed from the signature and public * key is considered public. * w0 and w1 are public as they can be computed from Az - ct = \\alpha w1 + w0. * h=c*t0 is public as both c and t0 are considered public. * While t0 is not part of the public key, it can be reconstructed from * a small number of signatures and need not be regarded as secret * (see @[FIPS204, Section 6.1]). */",
+    "id": "03e16f9b44",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 968,
+    "what": "MLD_CT_TESTING_DECLASSIFY(w1_packed, MLDSA_K * MLDSA_POLYW1_PACKEDBYTES);",
+    "rationale": "",
+    "id": "a49d60a458",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 989,
+    "what": "MLD_CT_TESTING_DECLASSIFY(sig, MLDSA_CRYPTO_BYTES);",
+    "rationale": "/* Constant time: At this point it is clear that the signature is valid - it * can, hence, be considered public. */",
+    "id": "58e58d2f06",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1069,
+    "what": "MLD_CT_TESTING_DECLASSIFY(rho, MLDSA_SEEDBYTES);",
+    "rationale": "/* Constant time: rho is part of the public key and, hence, public. */",
+    "id": "1e00210852",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1378,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&cmp, sizeof(cmp));",
+    "rationale": "/* Declassify the result of the verification. */",
+    "id": "18593b00b4",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1753,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&check, sizeof(check));",
+    "rationale": "/* Declassify the final result of the validity check. */",
+    "id": "a74662950a",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1764,
+    "what": "MLD_CT_TESTING_DECLASSIFY(pk, MLDSA_CRYPTO_PUBLICKEYBYTES);",
+    "rationale": "/* Constant time: pk is either the valid public key or zeroed on error */",
+    "id": "c6fdc9a90c",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "poly.c",
+    "line": 1003,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&success, sizeof(int));",
+    "rationale": "/* Constant-time: It would be fine to leak the return value of chknorm * entirely (as it is fine to leak if any coefficient exceeded the bound or * not). However, it is cleaner to perform declassification in sign.c. * Hence, here we only declassify if the native function returned * MLD_NATIVE_FUNC_FALLBACK or not (which solely depends on system * capabilities). */",
+    "id": "71395cd674",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 241,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 248,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 256,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 262,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "t_valid = t1 < 9; /* t1 < 9 */",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "NEEDS_HUMAN",
+     "rationale": "no AI backend configured",
+     "backend": "none"
+    }
+   }
+  ]
+ }
+}

@@ -1,4 +1,11 @@
 target,function,target_insns,secret_operand_seen_on_host
+falcon/pqclean-clean,shake128,udiv@-Os,no
+falcon/pqclean-clean,shake256,udiv@-Os,no
+falcon/pqclean-clean,solve_NTRU_intermediate,sdiv@-Os,no
+hqc/pqclean-clean,reed_solomon_decode,udiv@-Os,no
+hqc/pqclean-clean,seedexpander,udiv@-O0,no
+hqc/pqclean-clean,shake128,udiv@-Os,no
+hqc/pqclean-clean,shake256,udiv@-Os,no
 mldsa/mldsa-native,mldsa_polyvec_matrix_expand_eager,udiv@-Os,no
 mldsa/pqclean-clean,poly_uniform,udiv@-Os,no
 mldsa/pqclean-clean,shake128,udiv@-Os,no

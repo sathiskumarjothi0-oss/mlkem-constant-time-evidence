@@ -1,0 +1,94 @@
+target,function,target_insns,secret_operand_seen_on_host
+falcon/pqclean-clean,,div@-O0 div@-O2 div@-O3 div@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhsu@-O2 mulhsu@-O3 mulhsu@-Os mulhu@-O0 mulhu@-O2 mulhu@-O3 mulhu@-Os rem@-O0 rem@-O2 rem@-O3 rem@-Os remu@-O2 remu@-O3,no
+falcon/pqclean-clean,fpr_expm_p63,mul@-O3 mulhu@-O3,yes
+falcon/pqclean-clean,fpr_mul,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhu@-O0 mulhu@-O2 mulhu@-O3 mulhu@-Os,yes
+falcon/pqclean-clean,fpr_scaled,mul@-Os,no
+falcon/pqclean-clean,hash_to_point_ct,mul@-Os,no
+falcon/pqclean-clean,make_fg_step,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+falcon/pqclean-clean,modp_R2,mul@-O2 mul@-O3 mulhu@-O2 mulhu@-O3,no
+falcon/pqclean-clean,modp_mkgm2,mul@-O2 mul@-O3 mulhu@-O2 mulhu@-O3,no
+falcon/pqclean-clean,modp_montymul,mul@-O0 mul@-Os mulhu@-O0 mulhu@-Os,no
+falcon/pqclean-clean,modp_ninv31,mul@-O0 mul@-Os,no
+falcon/pqclean-clean,mq_div_12289,mul@-O2,no
+falcon/pqclean-clean,mq_montymul,mul@-O0 mul@-Os,yes
+falcon/pqclean-clean,poly_sub_scaled_ntt,mul@-O0,no
+falcon/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+falcon/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+falcon/pqclean-clean,solve_NTRU_binary_depth1,mul@-O0,no
+falcon/pqclean-clean,solve_NTRU_intermediate,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+falcon/pqclean-clean,trim_i16_decode,mul@-O0,no
+falcon/pqclean-clean,trim_i8_decode,mul@-O0,no
+falcon/pqclean-clean,zint_co_reduce_mod,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+hqc/pqclean-clean,,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhu@-O2 mulhu@-O3 mulhu@-Os remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+hqc/pqclean-clean,encode,mul@-O0,no
+hqc/pqclean-clean,reduce,mul@-O0 mulhu@-O0,yes
+hqc/pqclean-clean,seedexpander,remu@-O0,no
+hqc/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+hqc/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+mldsa/mldsa-native,,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os mulh@-O2 mulh@-O3 mulh@-Os mulhu@-O0 remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/mldsa-native,decompose,mul@-Os,no
+mldsa/mldsa-native,fqmul,mul@-O0 mulhu@-O0,yes
+mldsa/mldsa-native,fqscale,mul@-O0 mulhu@-O0,yes
+mldsa/mldsa-native,mldsa_pack_sig_z,mul@-Os,no
+mldsa/mldsa-native,mldsa_polyvec_matrix_pointwise_montgomery_row_eager,mul@-Os,no
+mldsa/mldsa-native,mldsa_unpack_pk_t1,mul@-Os,no
+mldsa/mldsa-native,montgomery_reduce,mul@-O0 mulhu@-O0,yes
+mldsa/mldsa-native,reduce32,mul@-O0,no
+mldsa/pqclean-clean,,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulh@-O2 mulh@-O3 mulh@-Os mulhu@-O0 remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/pqclean-clean,decompose,mul@-Os,no
+mldsa/pqclean-clean,freeze,mul@-O2 mul@-O3,no
+mldsa/pqclean-clean,montgomery_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulh@-Os mulhu@-O0,yes
+mldsa/pqclean-clean,polyvecl_uniform_gamma1,mul@-Os,no
+mldsa/pqclean-clean,reduce32,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+mldsa/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+mldsa/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+mldsa/pqcrystals-ref,,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulh@-O2 mulh@-O3 mulh@-Os mulhu@-O0 remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/pqcrystals-ref,decompose,mul@-Os,no
+mldsa/pqcrystals-ref,freeze,mul@-O2 mul@-O3,no
+mldsa/pqcrystals-ref,montgomery_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulh@-Os mulhu@-O0,yes
+mldsa/pqcrystals-ref,polyvecl_uniform_gamma1,mul@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+mldsa/pqcrystals-ref,reduce32,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+mlkem/mlkem-native,,divu@-O0 mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhu@-O2 mulhu@-O3 mulhu@-Os remu@-O0 remu@-O2 remu@-O3,no
+mlkem/mlkem-native,barrett_reduce,mul@-O0,yes
+mlkem/mlkem-native,fqmul,mul@-O0,yes
+mlkem/mlkem-native,mlkem_shake256x4,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+mlkem/mlkem-native,scalar_compress_d1,mul@-O0,yes
+mlkem/mlkem-native,scalar_compress_d10,mul@-O0 mulhu@-O0,yes
+mlkem/mlkem-native,scalar_compress_d4,mul@-O0,no
+mlkem/mlkem-native,scalar_decompress_d10,mul@-O0,no
+mlkem/mlkem-native,scalar_decompress_d4,mul@-O0,no
+mlkem/pqclean-clean,,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhu@-O0 mulhu@-O2 mulhu@-O3 mulhu@-Os remu@-O2 remu@-O3,no
+mlkem/pqclean-clean,barrett_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+mlkem/pqclean-clean,basemul,mul@-O2 mul@-O3 mul@-Os,no
+mlkem/pqclean-clean,fqmul,mul@-O0,no
+mlkem/pqclean-clean,montgomery_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+mlkem/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+mlkem/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+mlkem/pqcrystals-ref,,mul@-O0 mul@-O2 mul@-O3 mul@-Os mulhu@-O0 mulhu@-O2 mulhu@-O3 mulhu@-Os remu@-O2 remu@-O3,no
+mlkem/pqcrystals-ref,barrett_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os,yes
+mlkem/pqcrystals-ref,basemul,mul@-O2 mul@-O3 mul@-Os,no
+mlkem/pqcrystals-ref,fqmul,mul@-O0,no
+mlkem/pqcrystals-ref,montgomery_reduce,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+slhdsa/pqclean-clean,,mul@-O2 mul@-O3 remu@-O2 remu@-O3,no
+slhdsa/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os remu@-Os,no
+slhdsa/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-Os,no
+slhdsa/slhdsa-c,,divu@-O2 divu@-O3 divu@-Os mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+slhdsa/slhdsa-c,get_len,divu@-Os,no
+slhdsa/slhdsa-c,get_len1,divu@-O0,no
+slhdsa/slhdsa-c,ht_verify,mul@-O0,no
+slhdsa/slhdsa-c,slh_keygen,mul@-Os,no
+slhdsa/slhdsa-c,slh_sig_sz,divu@-O2 divu@-O3 mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+slhdsa/slhdsa-c,slh_verify_digest,mul@-O0 mul@-Os,no
+slhdsa/slhdsa-c,split_digest,mul@-O0 mul@-O2 mul@-O3 mul@-Os,no
+slhdsa/slhdsa-c,wots_csum,divu@-O2 divu@-O3 divu@-Os,no
+slhdsa/slhdsa-c,wots_pk_from_sig,divu@-O2 divu@-O3 mul@-O2,no
+slhdsa/slhdsa-c,wots_sign,divu@-O2 divu@-O3 mul@-O2 mul@-O3,no
+slhdsa/slhdsa-c,xmss_node,divu@-O2 divu@-O3 mul@-Os,no
+slhdsa/slhdsa-c,xmss_pk_from_sig,divu@-O2 divu@-O3 mul@-O0 mul@-Os,no
+slhdsa/slhdsa-c,xmss_sign,divu@-O2 divu@-O3 mul@-O0 mul@-Os,no
+slhdsa/sphincsplus-ref,,remu@-O3,no
+slhdsa/sphincsplus-ref,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os mul@-Os remu@-O2 remu@-Os,no

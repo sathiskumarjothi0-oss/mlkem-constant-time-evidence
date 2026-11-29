@@ -1,0 +1,38 @@
+target,function,target_insns,secret_operand_seen_on_host
+falcon/pqclean-clean,,div@-O0 div@-O2 div@-O3 div@-Os rem@-O0 rem@-O2 rem@-O3 rem@-Os remu@-O2 remu@-O3,no
+falcon/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+falcon/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+hqc/pqclean-clean,,remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+hqc/pqclean-clean,seedexpander,remu@-O0,no
+hqc/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+hqc/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mldsa/mldsa-native,,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/pqclean-clean,,remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mldsa/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mldsa/pqcrystals-ref,,remu@-O0 remu@-O2 remu@-O3 remu@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mlkem/mlkem-native,,divu@-O0 remu@-O0 remu@-O2 remu@-O3,no
+mlkem/mlkem-native,mlkem_shake256x4,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mlkem/pqclean-clean,,remu@-O2 remu@-O3,no
+mlkem/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mlkem/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mlkem/pqcrystals-ref,,remu@-O2 remu@-O3,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+slhdsa/pqclean-clean,,remu@-O2 remu@-O3,no
+slhdsa/pqclean-clean,shake128,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+slhdsa/pqclean-clean,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-Os,no
+slhdsa/slhdsa-c,,divu@-O2 divu@-O3 divu@-Os,no
+slhdsa/slhdsa-c,get_len,divu@-Os,no
+slhdsa/slhdsa-c,get_len1,divu@-O0,no
+slhdsa/slhdsa-c,slh_sig_sz,divu@-O2 divu@-O3,no
+slhdsa/slhdsa-c,wots_csum,divu@-O2 divu@-O3 divu@-Os,no
+slhdsa/slhdsa-c,wots_pk_from_sig,divu@-O2 divu@-O3,no
+slhdsa/slhdsa-c,wots_sign,divu@-O2 divu@-O3,no
+slhdsa/slhdsa-c,xmss_node,divu@-O2 divu@-O3,no
+slhdsa/slhdsa-c,xmss_pk_from_sig,divu@-O2 divu@-O3,no
+slhdsa/slhdsa-c,xmss_sign,divu@-O2 divu@-O3,no
+slhdsa/sphincsplus-ref,,remu@-O3,no
+slhdsa/sphincsplus-ref,shake256,divu@-O0 divu@-O2 divu@-O3 divu@-Os remu@-O2 remu@-Os,no
