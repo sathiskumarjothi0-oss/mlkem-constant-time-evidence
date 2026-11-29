@@ -130,6 +130,10 @@ The Valgrind table in the video lists a `gcc -O2 -fno-vectorize` row. GCC does n
 - O. Reparaz, J. Balasch, I. Verbauwhede, *Dude, is my code constant time?* (dudect), DATE 2017
 - Kyber reference implementation: [github.com/pq-crystals/kyber](https://github.com/pq-crystals/kyber)
 
+## License
+
+The scripts, results and figures in this repository are released under the [MIT License](LICENSE). The Kyber reference code is fetched separately by `scripts/setup.sh` and is not included here; it keeps its own license (see [pq-crystals/kyber](https://github.com/pq-crystals/kyber)).
+
 ---
 
 Author: Sathiskumar · 🎥 [YouTube explainer](https://youtu.be/UEA1OkY4TKk)
