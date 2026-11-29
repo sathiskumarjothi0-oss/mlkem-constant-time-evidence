@@ -1,0 +1,1282 @@
+{
+ "model": "default",
+ "llm": "replay:replay_triage.json",
+ "clusters": [
+  {
+   "id": "f9b39698d9",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "address",
+   "location": "poly.c:517",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "a447a62e7e",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "address",
+   "location": "poly.c:518",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "b59fa20220",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "packing.c:178",
+   "functions": [
+    "pqcrystals_dilithium3_ref_pack_sig"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "ff77f395ed",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:0",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 5/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "4fbf3cd884",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:285",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "435c307520",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "poly.c:515",
+   "functions": [
+    "pqcrystals_dilithium3_ref_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "ba08e3dd6f",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "rounding.c:68",
+   "functions": [
+    "pqcrystals_dilithium3_ref_make_hint"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 7/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "74d8670d10",
+   "target": "mldsa/pqcrystals-ref",
+   "kind": "branch",
+   "location": "sign.c:182",
+   "functions": [
+    "pqcrystals_dilithium3_ref_signature_internal"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "9db6429fe0",
+   "target": "mldsa/pqclean-clean",
+   "kind": "address",
+   "location": "poly.c:508",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "3ef2b4eb19",
+   "target": "mldsa/pqclean-clean",
+   "kind": "address",
+   "location": "poly.c:509",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "ea9c0193e9",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "packing.c:193",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_pack_sig"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "28b7ae872a",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:0",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os"
+   ],
+   "n_builds": 5,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 5/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "155bcaefac",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:287",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_chknorm"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s1",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "d09793daa7",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "poly.c:506",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_poly_challenge"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "K"
+   ],
+   "triage": {
+    "class": "NEEDS_HUMAN",
+    "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+    "confidence": 0.6,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "86410e2ddb",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "rounding.c:63",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_make_hint"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 7,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 7/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "cfd4ef83b5",
+   "target": "mldsa/pqclean-clean",
+   "kind": "branch",
+   "location": "sign.c:187",
+   "functions": [
+    "PQCLEAN_MLDSA65_CLEAN_crypto_sign_signature_ctx"
+   ],
+   "builds": [
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 10,
+   "compiler_dependent": true,
+   "secret_components": [
+    "K",
+    "s2",
+    "t0"
+   ],
+   "triage": {
+    "class": "ACCEPTED_BY_DESIGN",
+    "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+    "confidence": 0.85,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "e4845c783a",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "utilsx1.c:65",
+   "functions": [
+    "SPX_treehashx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "eda456266e",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:28",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 2/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "ff7d096c45",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:41",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O3"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "d4245fd8fe",
+   "target": "slhdsa/sphincsplus-ref",
+   "kind": "branch",
+   "location": "wotsx1.c:57",
+   "functions": [
+    "SPX_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+    "confidence": 0.8,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "2241937a5d",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "utilsx1.c:67",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_treehashx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "f065e49c57",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:28",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "gcc -O0"
+   ],
+   "n_builds": 2,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 2/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "e093d6fadd",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:41",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O3"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "97785be80f",
+   "target": "slhdsa/pqclean-clean",
+   "kind": "branch",
+   "location": "wotsx1.c:57",
+   "functions": [
+    "PQCLEAN_SPHINCSSHAKE128FSIMPLE_CLEAN_wots_gen_leafx1"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+    "confidence": 0.8,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "7441d14a8d",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:186",
+   "functions": [
+    "xmss_node"
+   ],
+   "builds": [
+    "gcc -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "48d82d47dc",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:272",
+   "functions": [
+    "xmss_pk_from_sig"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "64b3b72b15",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:371",
+   "functions": [
+    "fors_node"
+   ],
+   "builds": [
+    "gcc -O1"
+   ],
+   "n_builds": 1,
+   "compiler_dependent": true,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "812f3d3dbf",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_dsa.c:452",
+   "functions": [
+    "fors_pk_from_sig"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+    "confidence": 0.9,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "machine-checked (only SK.prf -> R, which is published in the signature)"
+  },
+  {
+   "id": "b252328a57",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_shake.c:166",
+   "functions": [
+    "shake_chain"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+    "confidence": 0.8,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  },
+  {
+   "id": "133c136773",
+   "target": "slhdsa/slhdsa-c",
+   "kind": "branch",
+   "location": "slh_shake.c:177",
+   "functions": [
+    "shake_chain"
+   ],
+   "builds": [
+    "clang -O0",
+    "clang -O1",
+    "clang -O2",
+    "clang -O2 novec",
+    "clang -O3",
+    "clang -Os",
+    "gcc -O0",
+    "gcc -O1",
+    "gcc -O2",
+    "gcc -O2 novec",
+    "gcc -O3",
+    "gcc -Os"
+   ],
+   "n_builds": 12,
+   "compiler_dependent": false,
+   "secret_components": [
+    "SK.prf",
+    "SK.seed"
+   ],
+   "triage": {
+    "class": "PUBLIC_BY_RECONSTRUCTION",
+    "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+    "confidence": 0.8,
+    "backend": "replay (recorded; authored by Claude in-session)"
+   },
+   "evidence_level": "model-asserted; needs human review"
+  }
+ ],
+ "declassifications": {
+  "mlkem-native": [
+   {
+    "file": "indcpa.c",
+    "line": 495,
+    "what": "MLK_CT_TESTING_DECLASSIFY(publicseed, MLKEM_SYMBYTES);",
+    "rationale": "/* * Declassify the public seed. * Required to use it in conditional-branches in rejection sampling. * This is needed because all output of randombytes is marked as secret * (=undefined) */",
+    "id": "552e7f2ea5",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "indcpa.c",
+    "line": 573,
+    "what": "MLK_CT_TESTING_DECLASSIFY(seed, MLKEM_SYMBYTES);",
+    "rationale": "/* * Declassify the public seed. * Required to use it in conditional-branches in rejection sampling. * This is needed because in re-encryption the publicseed originated from sk * which is marked undefined. */",
+    "id": "eb5c2f0c06",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 98,
+    "what": "MLK_CT_TESTING_DECLASSIFY(sk + MLKEM_INDCPA_SECRETKEYBYTES,",
+    "rationale": "/* Declassify the public part of the secret key */",
+    "id": "8e124c3cc4",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 100,
+    "what": "MLK_CT_TESTING_DECLASSIFY(",
+    "rationale": "",
+    "id": "6632365fed",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 184,
+    "what": "MLK_CT_TESTING_DECLASSIFY(&ret, sizeof(ret));",
+    "rationale": "/* The result of the PCT is public. */",
+    "id": "d623ff405f",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "kem.c",
+    "line": 253,
+    "what": "MLK_CT_TESTING_DECLASSIFY(pk, MLKEM_INDCCA_PUBLICKEYBYTES);",
+    "rationale": "/* Declassify public key */",
+    "id": "62ab4cd3ab",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   }
+  ],
+  "mldsa-native": [
+   {
+    "file": "sign.c",
+    "line": 449,
+    "what": "MLD_CT_TESTING_DECLASSIFY(rho, MLDSA_SEEDBYTES);",
+    "rationale": "/* Constant time: rho is part of the public key and, hence, public. */",
+    "id": "1e00210852",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 477,
+    "what": "MLD_CT_TESTING_DECLASSIFY(pk, MLDSA_CRYPTO_PUBLICKEYBYTES);",
+    "rationale": "/* Constant time: pk is the public key, inherently public data */",
+    "id": "c6fdc9a90c",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 665,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&z_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: It is fine (and prohibitively expensive to avoid) * to leak the result of the norm check and which polynomial in z caused a * rejection. It would even be okay to leak which coefficient led to * rejection as the candidate signature will be discarded anyway. * See Section 5.5 of @[Round3_Spec]. */",
+    "id": "8d6238e4c1",
+    "audit": {
+     "class": "VALID_FOR_TIMING__FLAG_FOR_COMBINED",
+     "rationale": "Leaking which polynomial caused rejection is accepted by the Round 3 spec (5.5). Recent work (Zhao 2026) extracts information from rejected trials via power; the timing-only rationale stands, the 'candidate is discarded anyway' wording does not for physical channels.",
+     "confidence": 0.7,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 845,
+    "what": "MLD_CT_TESTING_DECLASSIFY(challenge_bytes, MLDSA_CTILDEBYTES);",
+    "rationale": "/* Constant time: Leaking challenge_bytes does not reveal any information * about the secret key as H() is modelled as random oracle. * This also applies to challenges for rejected signatures. * See Section 5.5 of @[Round3_Spec]. */",
+    "id": "0d153b28eb",
+    "audit": {
+     "class": "VALID_FOR_TIMING__FLAG_FOR_COMBINED",
+     "rationale": "Random-oracle argument holds for timing alone. But rejected challenges are an input to Zhou et al. 2025 (rejected challenge + response, Cortex-M4, power) and are exploited in Zhao 2026 'Rejection Matters'. Keep for timing; review for power/EM or combined-channel threat models.",
+     "confidence": 0.75,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 927,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&w0_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: w0_invalid may be leaked, as z has been accepted (see * the ordering comment above). */",
+    "id": "e51e123575",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 945,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&h_invalid, sizeof(uint32_t));",
+    "rationale": "/* Constant time: h_invalid may be leaked, as z has been accepted (see * the ordering comment above). */",
+    "id": "e5d194ff31",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 967,
+    "what": "MLD_CT_TESTING_DECLASSIFY(w0, sizeof(*w0));",
+    "rationale": "/* Constant time: At this point all norm checks have passed and we, hence, * know that the signature does not leak any secret information. * Consequently, any value that can be computed from the signature and public * key is considered public. * w0 and w1 are public as they can be computed from Az - ct = \\alpha w1 + w0. * h=c*t0 is public as both c and t0 are considered public. * While t0 is not part of the public key, it can be reconstructed from * a small number of signatures and need not be regarded as secret * (see @[FIPS204, Section 6.1]). */",
+    "id": "03e16f9b44",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassified only after all norm checks pass; w0, w1 are computable from (pk, sig) as stated. The t0-is-public argument relies on FIPS 204 Section 6.1.",
+     "confidence": 0.8,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 968,
+    "what": "MLD_CT_TESTING_DECLASSIFY(w1_packed, MLDSA_K * MLDSA_POLYW1_PACKEDBYTES);",
+    "rationale": "",
+    "id": "a49d60a458",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassified only after all norm checks pass; w0, w1 are computable from (pk, sig) as stated. The t0-is-public argument relies on FIPS 204 Section 6.1.",
+     "confidence": 0.8,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 989,
+    "what": "MLD_CT_TESTING_DECLASSIFY(sig, MLDSA_CRYPTO_BYTES);",
+    "rationale": "/* Constant time: At this point it is clear that the signature is valid - it * can, hence, be considered public. */",
+    "id": "58e58d2f06",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1069,
+    "what": "MLD_CT_TESTING_DECLASSIFY(rho, MLDSA_SEEDBYTES);",
+    "rationale": "/* Constant time: rho is part of the public key and, hence, public. */",
+    "id": "1e00210852",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1378,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&cmp, sizeof(cmp));",
+    "rationale": "/* Declassify the result of the verification. */",
+    "id": "18593b00b4",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1753,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&check, sizeof(check));",
+    "rationale": "/* Declassify the final result of the validity check. */",
+    "id": "a74662950a",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "sign.c",
+    "line": 1764,
+    "what": "MLD_CT_TESTING_DECLASSIFY(pk, MLDSA_CRYPTO_PUBLICKEYBYTES);",
+    "rationale": "/* Constant time: pk is either the valid public key or zeroed on error */",
+    "id": "c6fdc9a90c",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "poly.c",
+    "line": 1003,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&success, sizeof(int));",
+    "rationale": "/* Constant-time: It would be fine to leak the return value of chknorm * entirely (as it is fine to leak if any coefficient exceeded the bound or * not). However, it is cleaner to perform declassification in sign.c. * Hence, here we only declassify if the native function returned * MLD_NATIVE_FUNC_FALLBACK or not (which solely depends on system * capabilities). */",
+    "id": "71395cd674",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 241,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 248,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 256,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   },
+   {
+    "file": "poly_kl.c",
+    "line": 262,
+    "what": "MLD_CT_TESTING_DECLASSIFY(&t_valid, sizeof(int));",
+    "rationale": "t_valid = t1 < 9; /* t1 < 9 */",
+    "id": "3aab533fac",
+    "audit": {
+     "class": "VALID",
+     "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+     "confidence": 0.9,
+     "backend": "replay (recorded; authored by Claude in-session)"
+    }
+   }
+  ]
+ }
+}

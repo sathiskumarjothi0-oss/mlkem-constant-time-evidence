@@ -3,3 +3,7 @@ build/
 results-local/
 __pycache__/
 *.o
+agent_h/
+agent_bin/
+mbin/
+bin/

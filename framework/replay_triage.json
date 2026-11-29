@@ -1,0 +1,247 @@
+{
+ "f9b39698d9": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+  "confidence": 0.6
+ },
+ "a447a62e7e": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
+  "confidence": 0.6
+ },
+ "b59fa20220": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "ff77f395ed": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 5/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "4fbf3cd884": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "435c307520": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+  "confidence": 0.6
+ },
+ "ba08e3dd6f": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 7/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "74d8670d10": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "9db6429fe0": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+  "confidence": 0.6
+ },
+ "3ef2b4eb19": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: secret-indexed memory write reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding. Appears only at -O0: same access as the neighbouring line, split by the debugger's line table.",
+  "confidence": 0.6
+ },
+ "ea9c0193e9": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "28b7ae872a": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 5/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "155bcaefac": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "d09793daa7": {
+  "class": "NEEDS_HUMAN",
+  "rationale": "SampleInBall: loop condition on hash output reached only by K (mask seed), i.e. by the challenge of the current attempt. For accepted signatures the challenge is public. For REJECTED attempts it is never published; mldsa-native declassifies it on random-oracle grounds (valid for timing alone), but Zhou et al. 2025 recover keys from rejected challenges combined with power leakage of the response. A cache channel here could supply the rejected challenge. Hypothesis to test, not a finding.",
+  "confidence": 0.6
+ },
+ "86410e2ddb": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 7/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "cfd4ef83b5": {
+  "class": "ACCEPTED_BY_DESIGN",
+  "rationale": "Rejection-sampling outcome (norm check / hint count / hint packing after acceptance). FIPS 204 and the reference code document that the accept/reject decision and the index of a violating coefficient may leak. Present in 10/12 builds because inlining/unrolling moves the reported line ('poly.c:0' = inlined copies), not because new code appears.",
+  "confidence": 0.85
+ },
+ "e4845c783a": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+  "confidence": 0.9
+ },
+ "eda456266e": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 2/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "ff7d096c45": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "d4245fd8fe": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+  "confidence": 0.8
+ },
+ "2241937a5d": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+  "confidence": 0.9
+ },
+ "f065e49c57": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 2/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "e093d6fadd": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "97785be80f": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+  "confidence": 0.8
+ },
+ "7441d14a8d": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "48d82d47dc": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+  "confidence": 0.9
+ },
+ "64b3b72b15": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public. Present in only 1/12 builds: the compiler emits a branch instead of a conditional move here, but on public data.",
+  "confidence": 0.9
+ },
+ "812f3d3dbf": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "Reached only by SK.prf, i.e. through R = PRF_msg(SK.prf, ...), which is published in the signature; the leaf/tree indices derived from H(R, PK, M) are public.",
+  "confidence": 0.9
+ },
+ "b252328a57": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+  "confidence": 0.8
+ },
+ "133c136773": {
+  "class": "PUBLIC_BY_RECONSTRUCTION",
+  "rationale": "WOTS chain lengths: reached by SK.seed via lower-layer XMSS roots, which are the messages signed by the next layer. Those roots are recomputed by the verifier from the signature (xmss_pk_from_sig), so the chain lengths are public. Needs a reviewer to confirm the reconstruction argument; the tool only checks the SK.prf-only case mechanically.",
+  "confidence": 0.8
+ },
+ "552e7f2ea5": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "eb5c2f0c06": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "8e124c3cc4": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "6632365fed": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "d623ff405f": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "62ab4cd3ab": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "1e00210852": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "c6fdc9a90c": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "8d6238e4c1": {
+  "class": "VALID_FOR_TIMING__FLAG_FOR_COMBINED",
+  "rationale": "Leaking which polynomial caused rejection is accepted by the Round 3 spec (5.5). Recent work (Zhao 2026) extracts information from rejected trials via power; the timing-only rationale stands, the 'candidate is discarded anyway' wording does not for physical channels.",
+  "confidence": 0.7
+ },
+ "0d153b28eb": {
+  "class": "VALID_FOR_TIMING__FLAG_FOR_COMBINED",
+  "rationale": "Random-oracle argument holds for timing alone. But rejected challenges are an input to Zhou et al. 2025 (rejected challenge + response, Cortex-M4, power) and are exploited in Zhao 2026 'Rejection Matters'. Keep for timing; review for power/EM or combined-channel threat models.",
+  "confidence": 0.75
+ },
+ "e51e123575": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "e5d194ff31": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "03e16f9b44": {
+  "class": "VALID",
+  "rationale": "Declassified only after all norm checks pass; w0, w1 are computable from (pk, sig) as stated. The t0-is-public argument relies on FIPS 204 Section 6.1.",
+  "confidence": 0.8
+ },
+ "a49d60a458": {
+  "class": "VALID",
+  "rationale": "Declassified only after all norm checks pass; w0, w1 are computable from (pk, sig) as stated. The t0-is-public argument relies on FIPS 204 Section 6.1.",
+  "confidence": 0.8
+ },
+ "58e58d2f06": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "18593b00b4": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "a74662950a": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "71395cd674": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ },
+ "3aab533fac": {
+  "class": "VALID",
+  "rationale": "Declassifies public data (public key, public seed, final validity result, or a value already fixed by acceptance).",
+  "confidence": 0.9
+ }
+}

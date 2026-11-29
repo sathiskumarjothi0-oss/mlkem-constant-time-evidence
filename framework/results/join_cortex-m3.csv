@@ -1,0 +1,59 @@
+target,function,target_insns,secret_operand_seen_on_host
+mldsa/mldsa-native,compute_pack_t0_t1,smlal@-O3 smull@-O3,no
+mldsa/mldsa-native,fqmul,umull@-O0,yes
+mldsa/mldsa-native,fqscale,umull@-O0,yes
+mldsa/mldsa-native,mldsa_keypair_internal,smull@-O3,no
+mldsa/mldsa-native,mldsa_pk_from_sk,smull@-O3,no
+mldsa/mldsa-native,mldsa_poly_ntt,smull@-O3,no
+mldsa/mldsa-native,mldsa_poly_pointwise_montgomery,smull@-O2 smull@-O3,no
+mldsa/mldsa-native,mldsa_polyvec_matrix_expand_eager,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/mldsa-native,mldsa_polyvec_matrix_pointwise_montgomery_row_eager,smlal@-O3 smull@-O3,no
+mldsa/mldsa-native,mldsa_polyvec_matrix_pointwise_montgomery_yvec_eager,smlal@-O3 smull@-O3,no
+mldsa/mldsa-native,mldsa_polyveck_ntt,smull@-O3,no
+mldsa/mldsa-native,mldsa_polyvecl_ntt,smull@-O3,no
+mldsa/mldsa-native,mldsa_polyvecl_pointwise_acc_montgomery,smlal@-O3 smull@-O3,no
+mldsa/mldsa-native,mldsa_signature_internal,smull@-O2 smull@-O3,no
+mldsa/mldsa-native,mldsa_unpack_sk,smull@-O3,no
+mldsa/mldsa-native,mldsa_verify_internal,smlal@-O3 smull@-O2 smull@-O3,no
+mldsa/mldsa-native,poly_invntt_tomont_c,smull@-O2 smull@-O3 smull@-Os,yes
+mldsa/mldsa-native,poly_ntt_c,smull@-O2 smull@-Os,no
+mldsa/mldsa-native,poly_pointwise_montgomery_c,smull@-Os umull@-O0,yes
+mldsa/mldsa-native,polyvecl_pointwise_acc_montgomery_c,smlal@-O2 smlal@-Os umull@-O0,yes
+mldsa/pqclean-clean,invntt_tomont,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqclean-clean,montgomery_reduce,smlal@-O2 smlal@-O3 smlal@-Os,yes
+mldsa/pqclean-clean,ntt,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqclean-clean,poly_pointwise_montgomery,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqclean-clean,poly_uniform,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/pqclean-clean,shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/pqclean-clean,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/pqcrystals-ref,invntt_tomont,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqcrystals-ref,montgomery_reduce,smlal@-O2 smlal@-O3 smlal@-Os,yes
+mldsa/pqcrystals-ref,ntt,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqcrystals-ref,poly_pointwise_montgomery,smull@-O2 smull@-O3 smull@-Os umull@-O0,yes
+mldsa/pqcrystals-ref,poly_uniform,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mldsa/pqcrystals-ref,pqcrystals_dilithium_fips202_ref_shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mlkem/mlkem-native,mlkem_gen_matrix,umull@-O0,no
+mlkem/mlkem-native,mlkem_shake256x4,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mlkem/mlkem-native,poly_compress_d10_c,umull@-O2 umull@-O3 umull@-Os,yes
+mlkem/mlkem-native,scalar_compress_d10,umull@-O0,yes
+mlkem/pqclean-clean,polyvec_compress,umull@-O0 umull@-O2 umull@-O3 umull@-Os,yes
+mlkem/pqclean-clean,shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mlkem/pqclean-clean,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mlkem/pqcrystals-ref,polyvec_compress,umull@-O0 umull@-O2 umull@-O3 umull@-Os,yes
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+mlkem/pqcrystals-ref,pqcrystals_kyber_fips202_ref_shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+slhdsa/pqclean-clean,shake128,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+slhdsa/pqclean-clean,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no
+slhdsa/slhdsa-c,gen_len2,udiv@-Os,no
+slhdsa/slhdsa-c,get_len,udiv@-Os,no
+slhdsa/slhdsa-c,get_len1,udiv@-O0,no
+slhdsa/slhdsa-c,slh_sig_sz,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,slh_verify_digest,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,wots_csum,udiv@-O2 udiv@-O3 udiv@-Os,no
+slhdsa/slhdsa-c,wots_pk_from_sig,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,wots_sign,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_node,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_pk_from_sig,udiv@-O2 udiv@-O3,no
+slhdsa/slhdsa-c,xmss_sign,udiv@-O2 udiv@-O3,no
+slhdsa/sphincsplus-ref,shake256,udiv@-Os umull@-O0 umull@-O2 umull@-O3,no

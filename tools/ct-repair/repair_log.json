@@ -1,0 +1,252 @@
+[
+ {
+  "task": "mlkem_compress11_m3",
+  "accepted_attempt": 3,
+  "code": "/* AI-proposed candidate (written by Claude in this session).\n   Goal: same output as ref_compress11 for every input, using only 32-bit\n   arithmetic whose operands stay below 2^16 where they meet a multiplier,\n   so no UMULL/SMULL (64-bit) multiply is needed on 32-bit Arm cores, and\n   no division.  Method: estimate the quotient with a short reciprocal,\n   then fix it with branch-free conditional corrections. */\nuint16_t cand_compress11(int16_t c) {\n  uint16_t t16 = (uint16_t)c;\n  t16 += ((int16_t)t16 >> 15) & 3329;        /* 16-bit wrap, as in the ref */\n  uint32_t t = t16;                          /* t in [0, q)               */\n  uint32_t a  = (t << 11) + 1664;             /* want floor(a / q), a < 2^23 */\n  uint32_t ah = a >> 8;                       /* < 2^15: safe 16-bit operand */\n  uint32_t qe = (ah * 20159u) >> 18;          /* floor(2^26/q): never above a/q */\n  uint32_t r  = a - qe * 3329u;               /* remainder estimate, >= 0    */\n  /* two branch-free corrections: if r >= q then qe++, r -= q */\n  for (int i = 0; i < 2; i++) {\n    uint32_t ge = (uint32_t)(-(int32_t)((r - 3329u) >> 31 ^ 1)) ; /* all-ones if r>=q */\n    qe += ge & 1u;\n    r  -= ge & 3329u;\n  }\n  return (uint16_t)(qe & 0x7ff);\n}\n",
+  "log": [
+   {
+    "attempt": 1,
+    "author_note": "attempt 1 (recorded from the earlier session): reciprocal 20160 = ceil(2^26/q)",
+    "G1_equivalence": {
+     "method": "exhaustive",
+     "inputs": 3329,
+     "mismatches": 1670,
+     "first_mismatch": -1664
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [],
+      "-O3": [],
+      "-Os": []
+     }
+    },
+    "verdict": "REJECT"
+   },
+   {
+    "attempt": 2,
+    "author_note": "attempt 2: reciprocal fixed to floor(2^26/q) = 20159",
+    "G1_equivalence": {
+     "method": "exhaustive",
+     "inputs": 3329,
+     "mismatches": 1664,
+     "first_mismatch": -1664
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [],
+      "-O3": [],
+      "-Os": []
+     }
+    },
+    "verdict": "REJECT"
+   },
+   {
+    "attempt": 3,
+    "author_note": "attempt 3: keep the 16-bit wraparound of the reference",
+    "G1_equivalence": {
+     "method": "exhaustive",
+     "inputs": 3329,
+     "mismatches": 0
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [],
+      "-O3": [],
+      "-Os": []
+     }
+    },
+    "verdict": "ACCEPT"
+   }
+  ]
+ },
+ {
+  "task": "mldsa_montgomery_reduce_m3",
+  "accepted_attempt": 3,
+  "code": "static inline uint64_t ct_barrier_u64(uint64_t x) {\n#if defined(__GNUC__) && !defined(__CPROVER__)\n  __asm__ volatile(\"\" : \"+r\"(x));   /* hide x from the optimiser: stops t<<23 + t being re-fused into SMULL */\n#endif\n  return x;\n}\nint32_t cand_montgomery_reduce(int64_t a) {\n  uint32_t tu = (uint32_t)a * 58728449u;             /* a*QINV mod 2^32: 32-bit MUL */\n  int64_t  t  = (int32_t)tu;                         /* signed t, as in the reference */\n  uint64_t ut = ct_barrier_u64((uint64_t)t);\n  uint64_t tq = (ut << 23) - (ut << 13) + ut;        /* t*Q mod 2^64 = t*(2^23 - 2^13 + 1) */\n  return (int32_t)((a - (int64_t)tq) >> 32);\n}",
+  "log": [
+   {
+    "attempt": 1,
+    "author_note": "attempt 1: replace t*Q by shifts, since Q = 2^23 - 2^13 + 1",
+    "G1_equivalence": {
+     "method": "CBMC undefined-behaviour scan",
+     "result": "FAILED",
+     "failed_properties": [
+      "function cand_montgomery_reduce line 5: arithmetic overflow on signed * in (int32_t)a * 58728449"
+     ]
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [],
+      "-O3": [],
+      "-Os": []
+     }
+    },
+    "verdict": "REJECT"
+   },
+   {
+    "attempt": 2,
+    "author_note": "attempt 2: same idea, all wrapping arithmetic done in unsigned types (no signed overflow, no shift of negatives)",
+    "G1_equivalence": {
+     "method": "CBMC lemmas (decomposition proposed with the candidate; composition lemma included)",
+     "domain": "x0 >= -((int64_t)1<<31)*8380417 && x0 < ((int64_t)1<<31)*8380417",
+     "lemmas": [
+      {
+       "lemma": "A_same_t",
+       "claim": "reference and candidate compute the same t = a*QINV mod 2^32 for all a in the domain",
+       "solver": "minisat",
+       "result": "SUCCESSFUL"
+      },
+      {
+       "lemma": "B_tQ_by_shifts",
+       "claim": "for every int32 t: t*Q == t*2^23 - t*2^13 + t (mod 2^64)",
+       "solver": "cvc5",
+       "result": "SUCCESSFUL"
+      },
+      {
+       "lemma": "C_composition",
+       "claim": "given A and B, (a - t*Q) >> 32 is the same value in both versions",
+       "solver": "minisat",
+       "result": "SUCCESSFUL"
+      }
+     ],
+     "review_note": "a reviewer should confirm the lemmas describe the candidate's actual code path"
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [
+       "smull"
+      ],
+      "-O3": [
+       "smull"
+      ],
+      "-Os": [
+       "smull"
+      ]
+     }
+    },
+    "verdict": "REJECT"
+   },
+   {
+    "attempt": 3,
+    "author_note": "attempt 3: G3 showed GCC re-fuses the shifts into SMULL #0x800001 at -O2/-O3/-Os; add a value barrier on t (barrier is a no-op for CBMC, so lemmas A-C still describe the arithmetic)",
+    "G1_equivalence": {
+     "method": "CBMC lemmas (decomposition proposed with the candidate; composition lemma included)",
+     "domain": "x0 >= -((int64_t)1<<31)*8380417 && x0 < ((int64_t)1<<31)*8380417",
+     "lemmas": [
+      {
+       "lemma": "A_same_t",
+       "claim": "reference and candidate compute the same t = a*QINV mod 2^32 for all a in the domain",
+       "solver": "minisat",
+       "result": "SUCCESSFUL"
+      },
+      {
+       "lemma": "B_tQ_by_shifts",
+       "claim": "for every int32 t: t*Q == t*2^23 - t*2^13 + t (mod 2^64)",
+       "solver": "cvc5",
+       "result": "SUCCESSFUL"
+      },
+      {
+       "lemma": "C_composition",
+       "claim": "given A and B, (a - t*Q) >> 32 is the same value in both versions",
+       "solver": "minisat",
+       "result": "SUCCESSFUL"
+      }
+     ],
+     "review_note": "a reviewer should confirm the lemmas describe the candidate's actual code path"
+    },
+    "G2_ctgrind": {
+     "model": "div,mull",
+     "reports": 0,
+     "kinds": []
+    },
+    "G3_isa": {
+     "forbidden": [
+      "umull",
+      "smull",
+      "umlal",
+      "smlal",
+      "udiv",
+      "sdiv"
+     ],
+     "found_per_opt": {
+      "-O0": [],
+      "-O2": [],
+      "-O3": [],
+      "-Os": []
+     }
+    },
+    "verdict": "ACCEPT"
+   }
+  ]
+ }
+]

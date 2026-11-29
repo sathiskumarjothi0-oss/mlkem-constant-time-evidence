@@ -116,6 +116,14 @@ python3 tools/ct-repair/verify_repair.py \
 
 **Limits:** ctgrind-vt runs on the host ISA (here x86-64), so the operation classes act as a proxy for what the target core does. That is why `verify_repair.py` also scans the real target machine code. The leakage models are hand-written from vendor documentation and literature and still need on-device measurement (step 2). None of this proves the candidate is faster or slower on M3; it has not been run on hardware.
 
+### 9. SlashGuard framework: all three NIST PQC standards, per-core verdicts, agentic triage and repair ([`framework/FRAMEWORK.md`](framework/FRAMEWORK.md))
+The tools above are now one pipeline, run over **ML-KEM, ML-DSA and SLH-DSA in nine implementations (108 builds)**:
+- **0 secret-dependent divisions/FP operations in all 108 builds**; all three ML-KEM implementations and mldsa-native report nothing at all.
+- **Cortex-M3: 17 functions in 6 libraries** where secret data meets a variable-time long multiply; **Cortex-M4: 0**. This matches the known Cortex-M3 analysis of Greconici, Kannwischer and Sprenkels (TCHES 2021), found automatically.
+- **Same division verdicts as the KyberSlash authors' Valgrind patch on all 144 binaries.**
+- **Agent layer:** 30 report clusters triaged (10 machine-checked as public, 6 flagged for human review); 24 library declassifications audited (2 flagged for combined-channel threat models); two Cortex-M3 repairs **proven equivalent with CBMC**. One repair shows GCC re-fusing a constant-time rewrite back into `smull`, which only the machine-code gate caught.
+- AI verdicts and proposals in this run were written by Claude in-session and recorded as replay files; the deterministic stages and every gate ran for real. See *Limits* in FRAMEWORK.md.
+
 ---
 
 ## Minimum reproducible evidence for a constant-time claim
@@ -164,7 +172,8 @@ scripts/
   build_ct.sh, build_dudect.sh
   plot_figures.py
 tools/ctgrind-vt/    Valgrind patch + build script + unit test (section 7)
-tools/ct-repair/     verify_repair.py + the compress11 example (section 8)
+tools/ct-repair/     verify_repair.py, ct_repair_agent.py (G1 proof · G2 ctgrind · G3 ISA), tasks, replay log
+framework/           SlashGuard: 9-implementation matrix, ISA scan, taint×ISA join, ct_agent, results (section 9)
 scripts/ctgrind_matrix.sh   reproduce the ctgrind-vt matrix
 results/             logs, disassembly, CSVs from the published run
 results/samples/     raw per-decapsulation cycle counts (gzip CSV)

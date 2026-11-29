@@ -1,0 +1,52 @@
+[
+ {
+  "name": "mlkem_compress11_m3",
+  "model": "cortex-m3",
+  "ref_file": "refs/compress11_ref.c",
+  "ref_fn": "ref_compress11",
+  "cand_fn": "cand_compress11",
+  "arg_types": [
+   "int16_t"
+  ],
+  "ret_type": "uint16_t",
+  "exhaustive": [
+   -1664,
+   1664
+  ],
+  "samples": [
+   [
+    -1664,
+    -1000,
+    -1,
+    0,
+    1,
+    7,
+    500,
+    1664
+   ]
+  ]
+ },
+ {
+  "name": "mldsa_montgomery_reduce_m3",
+  "model": "cortex-m3",
+  "ref_file": "refs/mldsa_montgomery_reduce.c",
+  "ref_fn": "ref_montgomery_reduce",
+  "cand_fn": "cand_montgomery_reduce",
+  "arg_types": [
+   "int64_t"
+  ],
+  "ret_type": "int32_t",
+  "domain": "x0 >= -((int64_t)1<<31)*8380417 && x0 < ((int64_t)1<<31)*8380417",
+  "samples": [
+   [
+    -17996806323437568,
+    -123456789012345,
+    -1,
+    0,
+    1,
+    987654321,
+    17996806323437567
+   ]
+  ]
+ }
+]
