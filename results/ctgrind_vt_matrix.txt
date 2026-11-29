@@ -1,0 +1,37 @@
+tree          cc     flags                  stock   ct:dflt ct:all  where (ct:default)
+vuln          gcc    -O0                    0       0       71040   
+vuln          gcc    -O1                    0       0       23093   
+vuln          gcc    -O2                    0       0       23078   
+vuln          gcc    -O3                    0       0       23116   
+vuln          gcc    -Os                    0       1280    71040   ref_poly_compress×1 ref_poly_tomsg×1 ref_polyvec_compress×1 
+vuln          gcc    -O2 -fno-tree-vectorize 0       0       23078   
+vuln          clang  -O0                    0       1280    71040   ref_poly_compress×1 ref_poly_tomsg×1 ref_polyvec_compress×1 
+vuln          clang  -O1                    256     256     71296   ref_poly_frommsg×1 
+vuln          clang  -O2                    0       0       71040   
+vuln          clang  -O3                    0       0       71040   
+vuln          clang  -Os                    256     256     71296   ref_poly_frommsg×1 
+vuln          clang  -O2 -fno-vectorize     256     256     71296   ref_poly_frommsg×8 
+preclangover  gcc    -O0                    0       0       71040   
+preclangover  gcc    -O1                    0       0       23093   
+preclangover  gcc    -O2                    0       0       23078   
+preclangover  gcc    -O3                    0       0       22825   
+preclangover  gcc    -Os                    0       0       71040   
+preclangover  gcc    -O2 -fno-tree-vectorize 0       0       23078   
+preclangover  clang  -O0                    0       0       71040   
+preclangover  clang  -O1                    256     256     71296   ref_poly_frommsg×1 
+preclangover  clang  -O2                    0       0       71040   
+preclangover  clang  -O3                    0       0       71040   
+preclangover  clang  -Os                    256     256     71296   ref_poly_frommsg×1 
+preclangover  clang  -O2 -fno-vectorize     256     256     71296   ref_poly_frommsg×8 
+fixed         gcc    -O0                    0       0       71040   
+fixed         gcc    -O1                    0       0       23093   
+fixed         gcc    -O2                    0       0       23078   
+fixed         gcc    -O3                    0       0       22825   
+fixed         gcc    -Os                    0       0       71040   
+fixed         gcc    -O2 -fno-tree-vectorize 0       0       23078   
+fixed         clang  -O0                    0       0       71040   
+fixed         clang  -O1                    0       0       71040   
+fixed         clang  -O2                    0       0       71040   
+fixed         clang  -O3                    0       0       71040   
+fixed         clang  -Os                    0       0       71040   
+fixed         clang  -O2 -fno-vectorize     0       0       71040   

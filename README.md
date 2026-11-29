@@ -35,6 +35,8 @@ pre-fix gcc -Os (poly_tomsg)              fixed gcc -Os (poly_tomsg)
 ```
 The multiply-and-shift replacement was checked exhaustively: for all 3,329 inputs the function receives (−1664 … 1664), it gives the same bit as the division.
 
+> **Update:** this scan only looked at `poly.c`. The ctgrind-vt checker (section 7) found a third secret division in the same builds, `polyvec_compress` in `polyvec.c`, which is also a KyberSlash2 location. The disassembly confirms one `idiv` there for `gcc -Os` and `clang -O0`.
+
 ### 2. Does DIV leak on this CPU? ([`results/div_latency.csv`](results/div_latency.csv))
 ![IDIV latency](figures/div_latency.png)
 No. IDIV latency is flat on this Xeon, at 9.1–9.3 TSC ticks per chain iteration for all 417 tested dividends. 64-bit division is also flat across operand sizes.
@@ -59,6 +61,60 @@ Every GCC build and every build of the fixed code reports 0 errors.
 
 ### 6. Tools have blind spots
 Standard Valgrind memcheck reports **0 errors on the KyberSlash binary** even though it contains `idiv`, because memcheck tracks branches and addresses but not division operands. The KyberSlash authors patched Valgrind to catch exactly this. Every tool checks one leakage model, so a claim needs to say which one.
+
+### 7. New tool: ctgrind-vt, Valgrind that also checks variable-time instructions ([`tools/ctgrind-vt`](tools/ctgrind-vt), [`results/ctgrind_vt_matrix.txt`](results/ctgrind_vt_matrix.txt))
+A patch to Valgrind 3.22.0 memcheck (228 added lines) adds `--ct-vartime=<classes>`. When secret (undefined) data reaches an operation in a chosen class, it reports a new error kind:
+
+```
+Variable-time integer division (DIV/IDIV/UDIV/SDIV) depends on secret (uninitialised) value(s)
+   at pqcrystals_kyber768_ref_poly_tomsg (poly.c:190)
+```
+
+| Class | Operations | Typical reason |
+|---|---|---|
+| `div` | integer division and remainder | variable latency on many cores (KyberSlash) |
+| `fdiv`, `sqrt` | floating-point division, square root | operand-dependent latency |
+| `mull` | widening / 64-bit multiplies | early-terminating `UMULL`/`SMULL` (e.g. Cortex-M3) |
+| `mul` | all integer multiplies | cores with early-terminating `MUL` (e.g. ARM7TDMI) |
+| `default` | `div,fdiv,sqrt` | |
+
+Unlike memcheck's usual check, it does **not** mark a value safe after reporting it, so secret data is still tracked further down the code.
+
+**Results across 36 builds (3 code versions × 2 compilers × 6 flag sets):**
+- **KyberSlash:** caught in exactly the two builds that emit `idiv` (`gcc -Os`, `clang -O0`), in `poly_tomsg`, `poly_compress` *and* `polyvec_compress`. Stock memcheck reports 0 in both.
+- **Clangover:** still caught, 256 reports in `poly_frommsg`, as before.
+- **Fixed code:** 0 reports in all 12 builds under `default`.
+- **Unit test** ([`unit_test.c`](tools/ctgrind-vt/unit_test.c)): secret division, floating-point division, square root and multiply are each reported only when their class is enabled. Division of public data is never reported.
+
+**A candidate for Cortex-M3 review:** under `mull`, the *fixed* `polyvec_compress` still multiplies a secret by a 64-bit constant (`d0 *= 645084`), which `arm-none-eabi-gcc -mcpu=cortex-m3` compiles to `umull` at every optimisation level. On Cortex-M3, `UMULL` takes 3 to 5 cycles, and the short counts apply only when both operands are below 65536 ([BearSSL notes](https://bearssl.org/ctmul.html)). Here the constant is always above 65536, so by the manual's rule the timing should be constant. That makes this **a candidate to measure, not a confirmed leak**: exactly what step 2 (on-device microbenchmarks) is for.
+
+### 8. AI-assisted verified repair ([`tools/ct-repair`](tools/ct-repair))
+AI can propose constant-time rewrites quickly, but they can't be trusted on the AI's word. `verify_repair.py` accepts a candidate only if it passes three independent gates:
+
+1. **Equivalence:** the same output as the reference for every input in the domain, checked exhaustively.
+2. **ctgrind-vt:** 0 reports with its input marked secret, under the target's leakage model.
+3. **Target machine code:** cross-compiled for the target core at `-O0/-O2/-Os/-O3`, with none of that model's forbidden instructions present.
+
+**Demonstration:** Claude proposed an M3-safe `compress11` (the step above, without `umull`) in this session. It took three attempts, and the gates rejected the first two:
+
+| Attempt | Result | What the gates caught |
+|---|---|---|
+| 1 | rejected before the full run | the quotient estimate was sometimes 1 too high (pre-check) |
+| 2 | REJECT | all 1,664 negative inputs wrong: a missing 16-bit wraparound |
+| 3 | **ACCEPT** | 3,329/3,329 inputs equal · 0 ctgrind-vt reports · no `umull`/`udiv` at any `-O` level |
+
+The reference fails gates 2 and 3 under the same model (64 reports; `umull` at every level). The candidate is equivalent only on the reduced domain [−1664, 1664]; the caller guarantees that range (`polyvec_reduce` runs before `pack_ciphertext`). The full report is in [`examples/compress11_report_cortex-m3.json`](tools/ct-repair/examples/compress11_report_cortex-m3.json).
+
+```bash
+tools/ctgrind-vt/build.sh                                   # build ctgrind-vt into /opt/ctgrind
+CTGRIND=/opt/ctgrind/bin/valgrind scripts/ctgrind_matrix.sh  # reproduce section 7
+python3 tools/ct-repair/verify_repair.py \
+  --ref  tools/ct-repair/examples/compress11_ref.c:ref_compress11 \
+  --cand tools/ct-repair/examples/compress11_candidate.c:cand_compress11 \
+  --domain=-1664:1664 --model cortex-m3                      # reproduce section 8
+```
+
+**Limits:** ctgrind-vt runs on the host ISA (here x86-64), so the operation classes act as a proxy for what the target core does. That is why `verify_repair.py` also scans the real target machine code. The leakage models are hand-written from vendor documentation and literature and still need on-device measurement (step 2). None of this proves the candidate is faster or slower on M3; it has not been run on hardware.
 
 ---
 
@@ -107,6 +163,9 @@ scripts/
   dudect_dec.c       Exp 3/5: fixed-vs-random timing test (crypto_kem_dec)
   build_ct.sh, build_dudect.sh
   plot_figures.py
+tools/ctgrind-vt/    Valgrind patch + build script + unit test (section 7)
+tools/ct-repair/     verify_repair.py + the compress11 example (section 8)
+scripts/ctgrind_matrix.sh   reproduce the ctgrind-vt matrix
 results/             logs, disassembly, CSVs from the published run
 results/samples/     raw per-decapsulation cycle counts (gzip CSV)
 figures/             charts used in the video

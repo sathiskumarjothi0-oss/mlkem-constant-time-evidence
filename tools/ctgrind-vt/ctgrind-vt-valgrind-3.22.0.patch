@@ -1,0 +1,390 @@
+diff -ru a/memcheck/mc_errors.c b/memcheck/mc_errors.c
+--- a/memcheck/mc_errors.c	2026-11-29 13:51:44.033061161 +0000
++++ b/memcheck/mc_errors.c	2026-11-29 13:51:44.034392711 +0000
+@@ -63,6 +63,7 @@
+    enum { 
+       Err_Value,
+       Err_Cond,
++      Err_CTVarTime,
+       Err_CoreMem,
+       Err_Addr, 
+       Err_Jump, 
+@@ -108,6 +109,13 @@
+          ExeContext* origin_ec; // filled in later
+       } Cond;
+ 
++      // ctgrind-vt: secret operand of a variable-latency operation.
++      struct {
++         UInt        kind;      // MC_CT_* class bit
++         UInt        otag;
++         ExeContext* origin_ec;
++      } CTVarTime;
++
+       // Addressability error in core (signal-handling) operation.
+       // It would be good to get rid of this error kind, merge it with
+       // another one somehow.
+@@ -507,6 +515,27 @@
+          }
+          break;
+ 
++      case Err_CTVarTime: {
++         const HChar* what =
++            extra->Err.CTVarTime.kind == MC_CT_DIV  ? "integer division (DIV/IDIV/UDIV/SDIV)" :
++            extra->Err.CTVarTime.kind == MC_CT_FDIV ? "floating-point division" :
++            extra->Err.CTVarTime.kind == MC_CT_SQRT ? "floating-point square root" :
++            extra->Err.CTVarTime.kind == MC_CT_MUL  ? "integer multiplication" :
++            extra->Err.CTVarTime.kind == MC_CT_MULL ? "widening/64-bit integer multiplication" : "variable-time operation";
++         MC_(any_value_errors) = True;
++         if (xml) {
++            emit( "  <kind>CTVarTime</kind>\n" );
++            emit( "  <what>Variable-time %s depends on secret (uninitialised) value(s)</what>\n", what );
++         } else {
++            emit( "Variable-time %s depends on secret (uninitialised) value(s)\n", what );
++         }
++         VG_(pp_ExeContext)( VG_(get_error_where)(err) );
++         if (extra->Err.CTVarTime.origin_ec)
++            mc_pp_origin( extra->Err.CTVarTime.origin_ec,
++                          extra->Err.CTVarTime.otag & 3 );
++         break;
++      }
++
+       case Err_Cond:
+          MC_(any_value_errors) = True;
+          if (xml) {
+@@ -929,6 +958,16 @@
+    VG_(maybe_record_error)( tid, Err_Value, /*addr*/0, /*s*/NULL, &extra );
+ }
+ 
++void MC_(record_ct_vartime_error) ( ThreadId tid, UInt kind, UInt otag )
++{
++   MC_Error extra;
++   tl_assert( MC_(clo_mc_level) >= 2 );
++   extra.Err.CTVarTime.kind      = kind;
++   extra.Err.CTVarTime.otag      = otag;
++   extra.Err.CTVarTime.origin_ec = NULL;
++   VG_(maybe_record_error)( tid, Err_CTVarTime, /*addr*/0, /*s*/NULL, &extra );
++}
++
+ void MC_(record_cond_error) ( ThreadId tid, UInt otag )
+ {
+    MC_Error extra;
+@@ -1224,6 +1263,9 @@
+       case Err_ReallocSizeZero:
+          return True;
+ 
++      case Err_CTVarTime:
++         return extra1->Err.CTVarTime.kind == extra2->Err.CTVarTime.kind;
++
+       case Err_FishyValue:
+          return VG_STREQ(extra1->Err.FishyValue.function_name,
+                          extra2->Err.FishyValue.function_name) &&
+@@ -1434,6 +1476,10 @@
+       update_origin( &extra->Err.Cond.origin_ec,
+                      extra->Err.Cond.otag );
+       return sizeof(MC_Error);
++   case Err_CTVarTime:
++      update_origin( &extra->Err.CTVarTime.origin_ec,
++                     extra->Err.CTVarTime.otag );
++      return sizeof(MC_Error);
+    case Err_RegParam:
+       update_origin( &extra->Err.RegParam.origin_ec,
+                      extra->Err.RegParam.otag );
+@@ -1567,6 +1613,7 @@
+ 
+       // Undefined value error in conditional.
+       CondSupp,
++      CTVarTimeSupp,
+ 
+       // Unaddressable read/write attempt at given size
+       Addr1Supp, Addr2Supp, Addr4Supp, Addr8Supp, Addr16Supp, Addr32Supp,
+@@ -1604,6 +1651,7 @@
+    else if (VG_STREQ(name, "Overlap")) skind = OverlapSupp;
+    else if (VG_STREQ(name, "Mempool")) skind = MempoolSupp;
+    else if (VG_STREQ(name, "Cond"))    skind = CondSupp;
++   else if (VG_STREQ(name, "CTVarTime")) skind = CTVarTimeSupp;
+    else if (VG_STREQ(name, "Value0"))  skind = CondSupp; /* backwards compat */
+    else if (VG_STREQ(name, "Value1"))  skind = Value1Supp;
+    else if (VG_STREQ(name, "Value2"))  skind = Value2Supp;
+@@ -1749,6 +1797,9 @@
+       case CondSupp:
+          return (ekind == Err_Cond);
+ 
++      case CTVarTimeSupp:
++         return (ekind == Err_CTVarTime);
++
+       case Addr1Supp: su_szB = 1; goto addr_case;
+       case Addr2Supp: su_szB = 2; goto addr_case;
+       case Addr4Supp: su_szB = 4; goto addr_case;
+@@ -1832,6 +1883,7 @@
+    case Err_Overlap:         return "Overlap";
+    case Err_Leak:            return "Leak";
+    case Err_Cond:            return "Cond";
++   case Err_CTVarTime:       return "CTVarTime";
+    case Err_FishyValue:      return "FishyValue";
+    case Err_ReallocSizeZero: return "ReallocZero";
+    case Err_BadAlign:        return "BadAlign";
+diff -ru a/memcheck/mc_include.h b/memcheck/mc_include.h
+--- a/memcheck/mc_include.h	2026-11-29 13:51:44.038423522 +0000
++++ b/memcheck/mc_include.h	2026-11-29 13:51:44.039723357 +0000
+@@ -551,6 +551,7 @@
+ void MC_(record_address_error) ( ThreadId tid, Addr a, Int szB,
+                                  Bool isWrite );
+ void MC_(record_cond_error)    ( ThreadId tid, UInt otag );
++void MC_(record_ct_vartime_error) ( ThreadId tid, UInt kind, UInt otag );
+ void MC_(record_value_error)   ( ThreadId tid, Int szB, UInt otag );
+ void MC_(record_jump_error)    ( ThreadId tid, Addr a );
+ 
+@@ -735,6 +736,18 @@
+ /* Should we show mismatched frees?  Default: YES */
+ extern Bool MC_(clo_show_mismatched_frees);
+ 
++/* ctgrind-vt: constant-time checking of variable-latency operations.
++   Bitmask of operation classes whose operands must not depend on
++   secret (undefined) data.  0 = off (plain memcheck behaviour). */
++#define MC_CT_DIV   (1u<<0)   /* integer division / remainder       */
++#define MC_CT_FDIV  (1u<<1)   /* floating-point division            */
++#define MC_CT_SQRT  (1u<<2)   /* floating-point square root         */
++#define MC_CT_MULL  (1u<<4)   /* widening / 64-bit multiplication only
++                                 (e.g. UMULL/SMULL early termination) */
++#define MC_CT_MUL   (1u<<3)   /* integer multiplication (cores with
++                                 early-terminating multipliers)      */
++extern UInt MC_(clo_ct_vartime);
++
+ /* Should we warn about deprecated realloc() of size 0 ? Default : YES */
+ extern Bool MC_(clo_show_realloc_size_zero);
+ 
+@@ -781,6 +794,8 @@
+ VG_REGPARM(0) void MC_(helperc_value_check4_fail_no_o) ( void );
+ VG_REGPARM(0) void MC_(helperc_value_check1_fail_no_o) ( void );
+ VG_REGPARM(0) void MC_(helperc_value_check0_fail_no_o) ( void );
++VG_REGPARM(1) void MC_(helperc_ct_vartime_fail_no_o) ( UWord kind );
++VG_REGPARM(2) void MC_(helperc_ct_vartime_fail_w_o)  ( UWord kind, UWord origin );
+ 
+ /* V-bits load/store helpers */
+ VG_REGPARM(1) void MC_(helperc_STOREV64be) ( Addr, ULong );
+diff -ru a/memcheck/mc_main.c b/memcheck/mc_main.c
+--- a/memcheck/mc_main.c	2026-11-29 13:51:44.035635335 +0000
++++ b/memcheck/mc_main.c	2026-11-29 13:51:44.036964538 +0000
+@@ -5766,6 +5766,15 @@
+ 
+ /* ... and these when an origin isn't available. */
+ 
++VG_REGPARM(1)
++void MC_(helperc_ct_vartime_fail_no_o) ( UWord kind ) {
++   MC_(record_ct_vartime_error) ( VG_(get_running_tid)(), (UInt)kind, 0 );
++}
++VG_REGPARM(2)
++void MC_(helperc_ct_vartime_fail_w_o) ( UWord kind, UWord origin ) {
++   MC_(record_ct_vartime_error) ( VG_(get_running_tid)(), (UInt)kind, (UInt)origin );
++}
++
+ VG_REGPARM(0)
+ void MC_(helperc_value_check0_fail_no_o) ( void ) {
+    MC_(record_cond_error) ( VG_(get_running_tid)(), 0/*origin*/ );
+@@ -6064,6 +6073,7 @@
+ KeepStacktraces MC_(clo_keep_stacktraces)     = KS_alloc_and_free;
+ Int           MC_(clo_mc_level)               = 2;
+ Bool          MC_(clo_show_mismatched_frees)  = True;
++UInt          MC_(clo_ct_vartime)             = 0;
+ Bool          MC_(clo_show_realloc_size_zero) = True;
+ 
+ ExpensiveDefinednessChecks
+@@ -6244,6 +6254,25 @@
+    else if VG_BHEX_CLO(arg, "--malloc-fill", MC_(clo_malloc_fill), 0x00,0xFF) {}
+    else if VG_BHEX_CLO(arg, "--free-fill",   MC_(clo_free_fill),   0x00,0xFF) {}
+ 
++   else if VG_STR_CLO(arg, "--ct-vartime", tmp_str) {
++      /* comma-separated classes: none, div, fdiv, sqrt, mul, default(=div,fdiv,sqrt), all */
++      UInt m = 0; const HChar* q = tmp_str;
++      while (*q) {
++         const HChar* e = q; while (*e && *e != ',') e++;
++         Int n = e - q;
++         if      (n==4 && 0==VG_(strncmp)(q,"none",4))    m |= 0;
++         else if (n==3 && 0==VG_(strncmp)(q,"div",3))     m |= MC_CT_DIV;
++         else if (n==4 && 0==VG_(strncmp)(q,"fdiv",4))    m |= MC_CT_FDIV;
++         else if (n==4 && 0==VG_(strncmp)(q,"sqrt",4))    m |= MC_CT_SQRT;
++         else if (n==3 && 0==VG_(strncmp)(q,"mul",3))     m |= MC_CT_MUL|MC_CT_MULL;
++         else if (n==4 && 0==VG_(strncmp)(q,"mull",4))    m |= MC_CT_MULL;
++         else if (n==7 && 0==VG_(strncmp)(q,"default",7)) m |= MC_CT_DIV|MC_CT_FDIV|MC_CT_SQRT;
++         else if (n==3 && 0==VG_(strncmp)(q,"all",3))     m |= MC_CT_DIV|MC_CT_FDIV|MC_CT_SQRT|MC_CT_MUL|MC_CT_MULL;
++         else VG_(fmsg_bad_option)(arg, "unknown --ct-vartime class\n");
++         q = *e ? e+1 : e;
++      }
++      MC_(clo_ct_vartime) = m;
++   }
+    else if VG_XACT_CLO(arg, "--keep-stacktraces=alloc",
+                        MC_(clo_keep_stacktraces), KS_alloc) {}
+    else if VG_XACT_CLO(arg, "--keep-stacktraces=free",
+@@ -6323,6 +6352,9 @@
+ "    --keep-stacktraces=alloc|free|alloc-and-free|alloc-then-free|none\n"
+ "        stack trace(s) to keep for malloc'd/free'd areas       [alloc-and-free]\n"
+ "    --show-mismatched-frees=no|yes   show frees that don't match the allocator? [yes]\n"
++"    --ct-vartime=none|div,fdiv,sqrt,mul,mull|default|all\n"
++"                              report secret (undefined) operands reaching\n"
++"                              variable-latency operations [none]\n"
+ "    --show-realloc-size-zero=no|yes  show realocs with a size of zero? [yes]\n"
+    );
+ }
+diff -ru a/memcheck/mc_translate.c b/memcheck/mc_translate.c
+--- a/memcheck/mc_translate.c	2026-11-29 13:51:44.030391431 +0000
++++ b/memcheck/mc_translate.c	2026-11-29 13:51:44.031732342 +0000
+@@ -3414,6 +3414,7 @@
+    IRAtom* vatom1 = expr2vbits( mce, atom1, HuOth );
+    IRAtom* vatom2 = expr2vbits( mce, atom2, HuOth );
+    IRAtom* vatom3 = expr2vbits( mce, atom3, HuOth );
++
+    IRAtom* vatom4 = expr2vbits( mce, atom4, HuOth );
+ 
+    tl_assert(isOriginalAtom(mce,atom1));
+@@ -3465,6 +3466,123 @@
+ }
+ 
+ 
++
++/*------------------------------------------------------------*/
++/*--- ctgrind-vt: secret operands of variable-time ops     ---*/
++/*------------------------------------------------------------*/
++
++/* Which MC_CT_* class an IROp belongs to (0 = not variable-time). */
++static UInt ct_vartime_class ( IROp op )
++{
++   switch (op) {
++      case Iop_DivU32:
++      case Iop_DivS32:
++      case Iop_DivU32E:
++      case Iop_DivS32E:
++      case Iop_DivU64:
++      case Iop_DivS64:
++      case Iop_DivU64E:
++      case Iop_DivS64E:
++      case Iop_DivU128:
++      case Iop_DivS128:
++      case Iop_DivU128E:
++      case Iop_DivS128E:
++      case Iop_ModU128:
++      case Iop_ModS128:
++      case Iop_DivModU64to32:
++      case Iop_DivModS64to32:
++      case Iop_DivModU128to64:
++      case Iop_DivModS128to64:
++      case Iop_DivModS64to64:
++      case Iop_DivModU64to64:
++      case Iop_DivModU32to32:
++      case Iop_DivModS32to32:
++         return MC_CT_DIV;
++      case Iop_DivF32:
++      case Iop_DivF64:
++      case Iop_DivF64r32:
++      case Iop_DivF128:
++      case Iop_Div32F0x4:
++      case Iop_Div64F0x2:
++      case Iop_Div32Fx4:
++      case Iop_Div64Fx2:
++      case Iop_Div32Fx8:
++      case Iop_Div64Fx4:
++         return MC_CT_FDIV;
++      case Iop_SqrtF16:
++      case Iop_SqrtF32:
++      case Iop_SqrtF64:
++      case Iop_SqrtF128:
++      case Iop_Sqrt32F0x4:
++      case Iop_Sqrt64F0x2:
++      case Iop_Sqrt32Fx4:
++      case Iop_Sqrt64Fx2:
++      case Iop_Sqrt32Fx8:
++      case Iop_Sqrt64Fx4:
++      case Iop_Sqrt16Fx8:
++         return MC_CT_SQRT;
++      case Iop_Mul8:
++      case Iop_Mul16:
++      case Iop_Mul32:
++      case Iop_MullS8:
++      case Iop_MullU8:
++      case Iop_MullS16:
++      case Iop_MullU16:
++         return MC_CT_MUL;
++      case Iop_Mul64:
++      case Iop_MullS32:
++      case Iop_MullU32:
++      case Iop_MullS64:
++      case Iop_MullU64:
++         return MC_CT_MULL;
++      default:
++         return 0;
++   }
++}
++
++/* Emit a run-time check: if any bit of |atom| is undefined (= derived
++   from a secret), report Err_CTVarTime of class |kind|.  Unlike
++   complainIfUndefined, the shadow is NOT reset to defined afterwards,
++   so taint keeps propagating and later leaks are still reported. */
++static void ct_check_operand ( MCEnv* mce, IRAtom* atom, UInt kind )
++{
++   IRAtom *vatom, *cond, *origin = NULL;
++   IRDirty* di;
++   if (MC_(clo_mc_level) == 1) return;
++   if (atom->tag == Iex_Const) return;          /* constants are public */
++   tl_assert(isOriginalAtom(mce, atom));
++   vatom = expr2vbits( mce, atom, HuOth );
++   tl_assert(isShadowAtom(mce, vatom));
++   cond  = mkPCastTo( mce, Ity_I1, vatom );
++   if (MC_(clo_mc_level) == 3) {
++      origin = schemeE( mce, atom );
++      if (mce->hWordTy == Ity_I64)
++         origin = assignNew( 'B', mce, Ity_I64, unop(Iop_32Uto64, origin) );
++      di = unsafeIRDirty_0_N( 2, "MC_(helperc_ct_vartime_fail_w_o)",
++              VG_(fnptr_to_fnentry)( &MC_(helperc_ct_vartime_fail_w_o) ),
++              mkIRExprVec_2( mkIRExpr_HWord(kind), origin ) );
++   } else {
++      di = unsafeIRDirty_0_N( 1, "MC_(helperc_ct_vartime_fail_no_o)",
++              VG_(fnptr_to_fnentry)( &MC_(helperc_ct_vartime_fail_no_o) ),
++              mkIRExprVec_1( mkIRExpr_HWord(kind) ) );
++   }
++   di->guard = cond;
++   setHelperAnns( mce, di );
++   stmt( 'V', mce, IRStmt_Dirty(di) );
++}
++
++static void ct_check_op ( MCEnv* mce, IROp op,
++                          IRAtom* a1, IRAtom* a2, IRAtom* a3 )
++{
++   UInt k;
++   if (MC_(clo_ct_vartime) == 0) return;
++   k = ct_vartime_class(op);
++   if (k == 0 || (MC_(clo_ct_vartime) & k) == 0) return;
++   if (a1) ct_check_operand(mce, a1, k);
++   if (a2) ct_check_operand(mce, a2, k);
++   if (a3) ct_check_operand(mce, a3, k);
++}
++
+ static 
+ IRAtom* expr2vbits_Triop ( MCEnv* mce,
+                            IROp op,
+@@ -3474,6 +3592,8 @@
+    IRAtom* vatom2 = expr2vbits( mce, atom2, HuOth );
+    IRAtom* vatom3 = expr2vbits( mce, atom3, HuOth );
+ 
++   ct_check_op( mce, op, atom2, atom3, NULL ); /* atom1 = rounding mode */
++
+    tl_assert(isOriginalAtom(mce,atom1));
+    tl_assert(isOriginalAtom(mce,atom2));
+    tl_assert(isOriginalAtom(mce,atom3));
+@@ -3638,6 +3758,10 @@
+    tl_assert(isOriginalAtom(mce,atom2));
+    tl_assert(isShadowAtom(mce,vatom1));
+    tl_assert(isShadowAtom(mce,vatom2));
++
++   /* Binary sqrt ops take (rounding-mode, x): check only x. */
++   if (ct_vartime_class(op) == MC_CT_SQRT) ct_check_op( mce, op, atom2, NULL, NULL );
++   else                                    ct_check_op( mce, op, atom1, atom2, NULL );
+    tl_assert(sameKindedAtoms(atom1,vatom1));
+    tl_assert(sameKindedAtoms(atom2,vatom2));
+    switch (op) {
+@@ -5153,6 +5277,7 @@
+       future).  See comment in do_shadow_LoadG. */
+    IRAtom* vatom = expr2vbits( mce, atom, HuOth );
+    tl_assert(isOriginalAtom(mce,atom));
++   ct_check_op( mce, op, atom, NULL, NULL );
+    switch (op) {
+ 
+       case Iop_Abs64Fx2:

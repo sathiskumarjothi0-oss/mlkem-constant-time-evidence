@@ -1,0 +1,71 @@
+{
+  "model": "cortex-m3",
+  "reference": {
+    "ctgrind": {
+      "pass": false,
+      "model_classes": "div,mull",
+      "reports": 64,
+      "kinds": [
+        "Variable-time widening/64-bit integer multiplication"
+      ]
+    },
+    "isa": {
+      "pass": false,
+      "compiler": "arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb",
+      "forbidden": [
+        "umull",
+        "smull",
+        "umlal",
+        "smlal",
+        "udiv",
+        "sdiv"
+      ],
+      "found_per_opt": {
+        "-O0": [
+          "umull"
+        ],
+        "-O2": [
+          "umull"
+        ],
+        "-Os": [
+          "umull"
+        ],
+        "-O3": [
+          "umull"
+        ]
+      }
+    }
+  },
+  "candidate": {
+    "equivalence": {
+      "pass": true,
+      "inputs_checked": 3329,
+      "mismatches": 0
+    },
+    "ctgrind": {
+      "pass": true,
+      "model_classes": "div,mull",
+      "reports": 0,
+      "kinds": []
+    },
+    "isa": {
+      "pass": true,
+      "compiler": "arm-none-eabi-gcc -mcpu=cortex-m3 -mthumb",
+      "forbidden": [
+        "umull",
+        "smull",
+        "umlal",
+        "smlal",
+        "udiv",
+        "sdiv"
+      ],
+      "found_per_opt": {
+        "-O0": [],
+        "-O2": [],
+        "-Os": [],
+        "-O3": []
+      }
+    }
+  },
+  "verdict": "ACCEPT"
+}
