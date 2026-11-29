@@ -136,4 +136,4 @@ The scripts, results and figures in this repository are released under the [MIT 
 
 ---
 
-Author: Sathiskumar · 🎥 [YouTube explainer](https://youtu.be/UEA1OkY4TKk)
+Author: Dr. Sathiskumar Jothi · 🎥 [YouTube explainer](https://youtu.be/UEA1OkY4TKk)
